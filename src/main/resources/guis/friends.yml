@@ -1,0 +1,37 @@
+title: "<gradient:#00ff88:#00ccff>Friends</gradient>"
+size: 54
+items:
+  add_friend:
+    slot: 10
+    material: "PLAYER_HEAD"
+    name: "<green>Add Friend</green>"
+    lore:
+      - "<gray>Invite a player to your home</gray>"
+      - "<green>Click to invite</green>"
+  remove_friend:
+    slot: 12
+    material: "PLAYER_HEAD"
+    name: "<red>Remove Friend</red>"
+    lore:
+      - "<gray>Remove a friend from your home</gray>"
+      - "<red>Click to remove</red>"
+  permissions:
+    slot: 14
+    material: "COMMAND_BLOCK"
+    name: "<yellow>Friend Permissions</yellow>"
+    lore:
+      - "<gray>Manage friend permissions</gray>"
+      - "<green>Click to open</green>"
+  leave_team:
+    slot: 16
+    material: "BARRIER"
+    name: "<red>Leave Team</red>"
+    lore:
+      - "<gray>Leave your current home team</gray>"
+      - "<red>Click to leave</red>"
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to main menu</gray>"

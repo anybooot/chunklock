@@ -1,0 +1,142 @@
+title: "<gradient:#00ff88:#00ccff>Chunk Settings</gradient>"
+size: 54
+items:
+  pvp:
+    slot: 10
+    material: "IRON_SWORD"
+    name: "<red>PvP</red>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  mob_spawning:
+    slot: 11
+    material: "SPAWNER"
+    name: "<green>Mob Spawning</green>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  fire_spread:
+    slot: 12
+    material: "FLINT_AND_STEEL"
+    name: "<gold>Fire Spread</gold>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  explosions:
+    slot: 13
+    material: "TNT"
+    name: "<red>Explosions</red>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  leaf_decay:
+    slot: 14
+    material: "OAK_LEAVES"
+    name: "<green>Leaf Decay</green>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  time_locked:
+    slot: 15
+    material: "CLOCK"
+    name: "<yellow>Time Locked</yellow>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  locked_time:
+    slot: 16
+    material: "DAYLIGHT_DETECTOR"
+    name: "<yellow>Locked Time</yellow>"
+    lore:
+      - "<gray>Current: <white>%time%</white></gray>"
+      - "<green>Click to change</green>"
+  weather_locked:
+    slot: 19
+    material: "LIGHTNING_ROD"
+    name: "<blue>Weather Locked</blue>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  locked_weather:
+    slot: 20
+    material: "SUNFLOWER"
+    name: "<yellow>Locked Weather</yellow>"
+    lore:
+      - "<gray>Current: <white>%weather%</white></gray>"
+      - "<green>Click to change</green>"
+  visitor_interact:
+    slot: 28
+    material: "OAK_BUTTON"
+    name: "<aqua>Visitor Interact</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_containers:
+    slot: 29
+    material: "CHEST"
+    name: "<aqua>Visitor Containers</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_doors:
+    slot: 30
+    material: "OAK_DOOR"
+    name: "<aqua>Visitor Doors</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_redstone:
+    slot: 31
+    material: "REDSTONE"
+    name: "<aqua>Visitor Redstone</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_buckets:
+    slot: 32
+    material: "BUCKET"
+    name: "<aqua>Visitor Buckets</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_pickup_items:
+    slot: 33
+    material: "HOPPER"
+    name: "<aqua>Visitor Pickup Items</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_drop_items:
+    slot: 34
+    material: "DROPPER"
+    name: "<aqua>Visitor Drop Items</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_kill_mobs:
+    slot: 35
+    material: "IRON_SWORD"
+    name: "<aqua>Visitor Kill Mobs</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_pvp:
+    slot: 36
+    material: "DIAMOND_SWORD"
+    name: "<aqua>Visitor PvP</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  visitor_teleport:
+    slot: 37
+    material: "ENDER_PEARL"
+    name: "<aqua>Visitor Teleport</aqua>"
+    lore:
+      - "<gray>Current: <white>%enabled%</white></gray>"
+      - "<green>Click to toggle</green>"
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to main menu</gray>"

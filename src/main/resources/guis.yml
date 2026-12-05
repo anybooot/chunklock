@@ -1,0 +1,475 @@
+menus:
+  main:
+    title: "<gradient:#00ff88:#00ccff>ChunkLock Menu</gradient>"
+    size: 54
+    items:
+      create_home:
+        slot: 10
+        material: "GRASS_BLOCK"
+        name: "<green>Create Home</green>"
+        lore:
+          - "<gray>Select a biome and create your home</gray>"
+          - "<green>Click to start</green>"
+        action: "open_menu"
+        action-data: "chunk_create"
+      quests:
+        slot: 12
+        material: "CLOCK"
+        name: "<yellow>Quests</yellow>"
+        lore:
+          - "<gray>View daily, weekly, and monthly quests</gray>"
+          - "<green>Click to open</green>"
+        action: "open_menu"
+        action-data: "quests"
+      upgrades:
+        slot: 14
+        material: "NETHERITE_INGOT"
+        name: "<gold>Upgrades</gold>"
+        lore:
+          - "<gray>Purchase upgrades for your home</gray>"
+          - "<green>Click to open</green>"
+        action: "open_menu"
+        action-data: "upgrades"
+      friends:
+        slot: 16
+        material: "PLAYER_HEAD"
+        name: "<aqua>Friends & Team</aqua>"
+        lore:
+          - "<gray>Manage your home team</gray>"
+          - "<green>Click to open</green>"
+        action: "open_menu"
+        action-data: "friends"
+      warps:
+        slot: 19
+        material: "ENDER_EYE"
+        name: "<light_purple>Warps</light_purple>"
+        lore:
+          - "<gray>Manage and teleport to warps</gray>"
+          - "<green>Click to open</green>"
+        action: "open_menu"
+        action-data: "warps"
+      visits:
+        slot: 21
+        material: "MAP"
+        name: "<blue>Visits</blue>"
+        lore:
+          - "<gray>Visit other homes</gray>"
+          - "<green>Click to open</green>"
+        action: "open_menu"
+        action-data: "visits"
+      chunk_settings:
+        slot: 28
+        material: "COMPARATOR"
+        name: "<aqua>Chunk Settings</aqua>"
+        lore:
+          - "<gray>Configure per-chunk settings</gray>"
+          - "<green>Click to open</green>"
+        action: "open_menu"
+        action-data: "chunk_settings"
+      points:
+        slot: 31
+        material: "EMERALD"
+        name: "<green>Chunk Points</green>"
+        lore:
+          - "<gray>View your chunk points balance</gray>"
+          - "<green>Click to view</green>"
+        action: "points_balance"
+      teleport_chunk:
+        slot: 33
+        material: "ENDER_PEARL"
+        name: "<blue>Teleport to Chunk</blue>"
+        lore:
+          - "<gray>Teleport to your chunk spawn</gray>"
+          - "<green>Click to teleport</green>"
+        action: "chunk_teleport"
+      setspawn:
+        slot: 35
+        material: "END_CRYSTAL"
+        name: "<yellow>Set Chunk Spawn</yellow>"
+        lore:
+          - "<gray>Set your chunk spawn location</gray>"
+          - "<green>Click to set</green>"
+        action: "spawn_set"
+      info:
+        slot: 37
+        material: "BOOK"
+        name: "<white>Home Info</white>"
+        lore:
+          - "<gray>View information about your home</gray>"
+          - "<green>Click to view</green>"
+        action: "home_info"
+      delete_chunk:
+        slot: 40
+        material: "BARRIER"
+        name: "<red>Delete Chunk</red>"
+        lore:
+          - "<gray>Delete your chunk and reset it</gray>"
+          - "<red>Click to confirm</red>"
+        action: "chunk_delete"
+      close:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Close</red>"
+        lore:
+          - "<gray>Close this menu</gray>"
+        action: "close"
+
+  chunk_create:
+    title: "<gradient:#00ff88:#00ccff>Create Chunk</gradient>"
+    size: 54
+    items:
+      biome_plains:
+        slot: 10
+        material: "GRASS_BLOCK"
+        name: "<green>Plains</green>"
+        lore:
+          - "<gray>Plains biome</gray>"
+        action: "create_biome"
+        action-data: "plains"
+      biome_forest:
+        slot: 11
+        material: "OAK_LOG"
+        name: "<green>Forest</green>"
+        lore:
+          - "<gray>Forest biome</gray>"
+        action: "create_biome"
+        action-data: "forest"
+      biome_desert:
+        slot: 12
+        material: "SAND"
+        name: "<green>Desert</green>"
+        lore:
+          - "<gray>Desert biome</gray>"
+        action: "create_biome"
+        action-data: "desert"
+      biome_taiga:
+        slot: 13
+        material: "SPRUCE_LOG"
+        name: "<green>Taiga</green>"
+        lore:
+          - "<gray>Taiga biome</gray>"
+        action: "create_biome"
+        action-data: "taiga"
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to main menu</gray>"
+        action: "open_menu"
+        action-data: "main"
+
+  chunk_settings:
+    title: "<gradient:#00ff88:#00ccff>Chunk Settings</gradient>"
+    size: 54
+    items:
+      pvp:
+        slot: 10
+        material: "IRON_SWORD"
+        name: "<red>PvP</red>"
+        lore:
+          - "<gray>Toggle PvP on your chunk</gray>"
+        action: "toggle_setting"
+        action-data: "pvp"
+      mob_spawning:
+        slot: 11
+        material: "SPAWNER"
+        name: "<green>Mob Spawning</green>"
+        lore:
+          - "<gray>Toggle mob spawning</gray>"
+        action: "toggle_setting"
+        action-data: "mob_spawning"
+      fire_spread:
+        slot: 12
+        material: "FIRE_CHARGE"
+        name: "<gold>Fire Spread</gold>"
+        lore:
+          - "<gray>Toggle fire spread</gray>"
+        action: "toggle_setting"
+        action-data: "fire_spread"
+      explosions:
+        slot: 13
+        material: "TNT"
+        name: "<red>Explosions</red>"
+        lore:
+          - "<gray>Toggle explosions</gray>"
+        action: "toggle_setting"
+        action-data: "explosions"
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to main menu</gray>"
+        action: "open_menu"
+        action-data: "main"
+
+  quests:
+    title: "<gradient:#00ff88:#00ccff>Quests</gradient>"
+    size: 54
+    items:
+      daily_quests:
+        slot: 10
+        material: "CLOCK"
+        name: "<yellow>Daily Quests</yellow>"
+        lore:
+          - "<gray>View and claim daily quests</gray>"
+        action: "open_menu"
+        action-data: "quests_daily"
+      weekly_quests:
+        slot: 11
+        material: "CALENDAR"
+        name: "<gold>Weekly Quests</gold>"
+        lore:
+          - "<gray>View and claim weekly quests</gray>"
+        action: "open_menu"
+        action-data: "quests_weekly"
+      monthly_quests:
+        slot: 12
+        material: "BOOK"
+        name: "<light_purple>Monthly Quests</light_purple>"
+        lore:
+          - "<gray>View and claim monthly quests</gray>"
+        action: "open_menu"
+        action-data: "quests_monthly"
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to main menu</gray>"
+        action: "open_menu"
+        action-data: "main"
+
+  quests_daily:
+    title: "<gradient:#00ff88:#00ccff>Daily Quests</gradient>"
+    size: 54
+    items:
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to quests menu</gray>"
+        action: "open_menu"
+        action-data: "quests"
+
+  quests_weekly:
+    title: "<gradient:#00ff88:#00ccff>Weekly Quests</gradient>"
+    size: 54
+    items:
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to quests menu</gray>"
+        action: "open_menu"
+        action-data: "quests"
+
+  quests_monthly:
+    title: "<gradient:#00ff88:#00ccff>Monthly Quests</gradient>"
+    size: 54
+    items:
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to quests menu</gray>"
+        action: "open_menu"
+        action-data: "quests"
+
+  upgrades:
+    title: "<gradient:#00ff88:#00ccff>Upgrades</gradient>"
+    size: 54
+    items:
+      upgrade_chunk_size:
+        slot: 10
+        material: "GRASS_BLOCK"
+        name: "<green>Chunk Size</green>"
+        lore:
+          - "<gray>Increase your chunk size</gray>"
+          - "<gray>Cost: 1000 points</gray>"
+        action: "buy_upgrade"
+        action-data: "chunk_size"
+      upgrade_friend_limit:
+        slot: 11
+        material: "PLAYER_HEAD"
+        name: "<aqua>Friend Limit</aqua>"
+        lore:
+          - "<gray>Increase friend limit</gray>"
+          - "<gray>Cost: 500 points</gray>"
+        action: "buy_upgrade"
+        action-data: "friend_limit"
+      upgrade_warp_limit:
+        slot: 12
+        material: "ENDER_PEARL"
+        name: "<light_purple>Warp Limit</light_purple>"
+        lore:
+          - "<gray>Increase warp limit</gray>"
+          - "<gray>Cost: 500 points</gray>"
+        action: "buy_upgrade"
+        action-data: "warp_limit"
+      upgrade_nether_access:
+        slot: 13
+        material: "NETHERITE_INGOT"
+        name: "<gold>Nether Access</gold>"
+        lore:
+          - "<gray>Unlock nether portal creation</gray>"
+          - "<gray>Cost: 2000 points</gray>"
+        action: "buy_upgrade"
+        action-data: "nether_access"
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to main menu</gray>"
+        action: "open_menu"
+        action-data: "main"
+
+  friends:
+    title: "<gradient:#00ff88:#00ccff>Friends & Team</gradient>"
+    size: 54
+    items:
+      add_friend:
+        slot: 10
+        material: "PLAYER_HEAD"
+        name: "<green>Add Friend</green>"
+        lore:
+          - "<gray>Add a player to your team</gray>"
+        action: "action"
+        action-data: "friend_add"
+      remove_friend:
+        slot: 11
+        material: "BARRIER"
+        name: "<red>Remove Friend</red>"
+        lore:
+          - "<gray>Remove a player from your team</gray>"
+        action: "action"
+        action-data: "friend_remove"
+      list_friends:
+        slot: 12
+        material: "BOOK"
+        name: "<yellow>List Friends</yellow>"
+        lore:
+          - "<gray>View your current team members</gray>"
+        action: "action"
+        action-data: "friend_list"
+      permissions:
+        slot: 13
+        material: "COMPARATOR"
+        name: "<aqua>Permissions</aqua>"
+        lore:
+          - "<gray>Manage friend permissions</gray>"
+        action: "open_menu"
+        action-data: "friends_permissions"
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to main menu</gray>"
+        action: "open_menu"
+        action-data: "main"
+
+  friends_permissions:
+    title: "<gradient:#00ff88:#00ccff>Friend Permissions</gradient>"
+    size: 54
+    items:
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to friends menu</gray>"
+        action: "open_menu"
+        action-data: "friends"
+
+  warps:
+    title: "<gradient:#00ff88:#00ccff>Warps</gradient>"
+    size: 54
+    items:
+      create_warp:
+        slot: 10
+        material: "ENDER_EYE"
+        name: "<green>Create Warp</green>"
+        lore:
+          - "<gray>Create a new warp at your location</gray>"
+        action: "action"
+        action-data: "warp_create"
+      list_warps:
+        slot: 11
+        material: "BOOK"
+        name: "<yellow>My Warps</yellow>"
+        lore:
+          - "<gray>View and teleport to your warps</gray>"
+        action: "action"
+        action-data: "warp_list"
+      public_warps:
+        slot: 12
+        material: "MAP"
+        name: "<blue>Public Warps</blue>"
+        lore:
+          - "<gray>View public warps from other players</gray>"
+        action: "action"
+        action-data: "warp_public"
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to main menu</gray>"
+        action: "open_menu"
+        action-data: "main"
+
+  visits:
+    title: "<gradient:#00ff88:#00ccff>Visits</gradient>"
+    size: 54
+    items:
+      visit_home:
+        slot: 10
+        material: "MAP"
+        name: "<green>Visit Home</green>"
+        lore:
+          - "<gray>Visit another player's home</gray>"
+        action: "action"
+        action-data: "visit_home"
+      visit_list:
+        slot: 11
+        material: "BOOK"
+        name: "<yellow>Visit History</yellow>"
+        lore:
+          - "<gray>View your visit history</gray>"
+        action: "action"
+        action-data: "visit_list"
+      visit_bans:
+        slot: 12
+        material: "BARRIER"
+        name: "<red>Visit Bans</red>"
+        lore:
+          - "<gray>Manage banned visitors</gray>"
+        action: "open_menu"
+        action-data: "visits_bans"
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to main menu</gray>"
+        action: "open_menu"
+        action-data: "main"
+
+  visits_bans:
+    title: "<gradient:#00ff88:#00ccff>Visit Bans</gradient>"
+    size: 54
+    items:
+      back:
+        slot: 49
+        material: "BARRIER"
+        name: "<red>Back</red>"
+        lore:
+          - "<gray>Back to visits menu</gray>"
+        action: "open_menu"
+        action-data: "visits"

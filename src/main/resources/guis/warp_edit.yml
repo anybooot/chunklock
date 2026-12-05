@@ -1,0 +1,37 @@
+title: "<gradient:#00ff88:#00ccff>Edit Warp: %warp_name%</gradient>"
+size: 27
+items:
+  rename:
+    slot: 10
+    material: "NAME_TAG"
+    name: "<yellow>Rename Warp</yellow>"
+    lore:
+      - "<gray>Current: <white>%warp_name%</white></gray>"
+      - "<green>Click to rename</green>"
+  toggle_public:
+    slot: 12
+    material: "ITEM_FRAME"
+    name: "<yellow>Toggle Public/Private</yellow>"
+    lore:
+      - "<gray>Current: <white>%visibility%</white></gray>"
+      - "<green>Click to toggle</green>"
+  set_icon:
+    slot: 14
+    material: "PAINTING"
+    name: "<yellow>Set Icon</yellow>"
+    lore:
+      - "<gray>Choose an icon for this warp</gray>"
+      - "<green>Click to select</green>"
+  delete:
+    slot: 16
+    material: "BARRIER"
+    name: "<red>Delete Warp</red>"
+    lore:
+      - "<gray>This cannot be undone!</gray>"
+      - "<red>Click to delete</red>"
+  back:
+    slot: 26
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to warps menu</gray>"

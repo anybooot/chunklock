@@ -1,0 +1,564 @@
+# ChunkLock Unlock Items Configuration
+# Items required to unlock chunks (in addition to or instead of points/money/exp)
+
+# Item groups for chunk unlocking
+# Each group can have multiple items, and the player must provide all items in the group
+# Groups can be restricted to specific environments (worlds)
+
+groups:
+  # Basic overworld unlock items
+  basic_overworld:
+    name: "Basic Overworld Materials"
+    description: "Common materials for overworld chunk unlocking"
+    environments: ["NORMAL"]
+    items:
+      - material: "minecraft:cobblestone"
+        amount: 64
+        name: "<gray>Cobblestone</gray>"
+      - material: "minecraft:dirt"
+        amount: 32
+        name: "<gray>Dirt</gray>"
+      - material: "minecraft:oak_log"
+        amount: 16
+        name: "<gray>Oak Log</gray>"
+  
+  # Intermediate overworld unlock items
+  intermediate_overworld:
+    name: "Intermediate Overworld Materials"
+    description: "Processed materials for overworld chunk unlocking"
+    environments: ["NORMAL"]
+    items:
+      - material: "minecraft:stone"
+        amount: 64
+        name: "<gray>Stone</gray>"
+      - material: "minecraft:iron_ingot"
+        amount: 10
+        name: "<gray>Iron Ingot</gray>"
+      - material: "minecraft:coal"
+        amount: 32
+        name: "<gray>Coal</gray>"
+  
+  # Advanced overworld unlock items
+  advanced_overworld:
+    name: "Advanced Overworld Materials"
+    description: "Rare materials for overworld chunk unlocking"
+    environments: ["NORMAL"]
+    items:
+      - material: "minecraft:diamond"
+        amount: 5
+        name: "<aqua>Diamond</aqua>"
+      - material: "minecraft:emerald"
+        amount: 3
+        name: "<green>Emerald</green>"
+      - material: "minecraft:gold_ingot"
+        amount: 10
+        name: "<gold>Gold Ingot</gold>"
+  
+  # Nether unlock items
+  basic_nether:
+    name: "Basic Nether Materials"
+    description: "Common materials for Nether chunk unlocking"
+    environments: ["NETHER"]
+    items:
+      - material: "minecraft:netherrack"
+        amount: 64
+        name: "<red>Netherrack</red>"
+      - material: "minecraft:basalt"
+        amount: 32
+        name: "<dark_gray>Basalt</dark_gray>"
+      - material: "minecraft:blackstone"
+        amount: 32
+        name: "<dark_gray>Blackstone</dark_gray>"
+  
+  intermediate_nether:
+    name: "Intermediate Nether Materials"
+    description: "Processed materials for Nether chunk unlocking"
+    environments: ["NETHER"]
+    items:
+      - material: "minecraft:quartz"
+        amount: 32
+        name: "<white>Quartz</white>"
+      - material: "minecraft:gold_ingot"
+        amount: 16
+        name: "<gold>Gold Ingot</gold>"
+      - material: "minecraft:blaze_rod"
+        amount: 5
+        name: "<gold>Blaze Rod</gold>"
+  
+  advanced_nether:
+    name: "Advanced Nether Materials"
+    description: "Rare materials for Nether chunk unlocking"
+    environments: ["NETHER"]
+    items:
+      - material: "minecraft:ancient_debris"
+        amount: 2
+        name: "<gold>Ancient Debris</gold>"
+      - material: "minecraft:netherite_scrap"
+        amount: 1
+        name: "<gold>Netherite Scrap</gold>"
+      - material: "minecraft:nether_star"
+        amount: 1
+        name: "<gold>Nether Star</gold>"
+  
+  # End unlock items
+  basic_end:
+    name: "Basic End Materials"
+    description: "Common materials for End chunk unlocking"
+    environments: ["THE_END"]
+    items:
+      - material: "minecraft:end_stone"
+        amount: 64
+        name: "<gray>End Stone</gray>"
+      - material: "minecraft:purpur_block"
+        amount: 32
+        name: "<light_purple>Purpur Block</light_purple>"
+      - material: "minecraft:chorus_fruit"
+        amount: 16
+        name: "<light_purple>Chorus Fruit</light_purple>"
+  
+  intermediate_end:
+    name: "Intermediate End Materials"
+    description: "Processed materials for End chunk unlocking"
+    environments: ["THE_END"]
+    items:
+      - material: "minecraft:ender_pearl"
+        amount: 16
+        name: "<dark_purple>Ender Pearl</dark_purple>"
+      - material: "minecraft:shulker_shell"
+        amount: 5
+        name: "<light_purple>Shulker Shell</light_purple>"
+      - material: "minecraft:elytra"
+        amount: 1
+        name: "<light_purple>Elytra</light_purple>"
+  
+  advanced_end:
+    name: "Advanced End Materials"
+    description: "Rare materials for End chunk unlocking"
+    environments: ["THE_END"]
+    items:
+      - material: "minecraft:dragon_egg"
+        amount: 1
+        name: "<dark_purple>Dragon Egg</dark_purple>"
+      - material: "minecraft:dragon_head"
+        amount: 1
+        name: "<dark_purple>Dragon Head</dark_purple>"
+      - material: "minecraft:dragon_breath"
+        amount: 5
+        name: "<dark_purple>Dragon's Breath</dark_purple>"
+
+# Custom items from external plugins (ItemsAdder, Oraxen, Nexo, etc.)
+# These are referenced by their namespaces/IDs
+custom-items:
+  # ItemsAdder items
+  itemsadder:
+    enabled: true
+    items:
+      - namespace: "itemsadder"
+        id: "ruby"
+        amount: 5
+        name: "<red>Ruby</red>"
+        environments: ["NORMAL"]
+      - namespace: "itemsadder"
+        id: "sapphire"
+        amount: 5
+        name: "<blue>Sapphire</blue>"
+        environments: ["NORMAL"]
+      - namespace: "itemsadder"
+        id: "netherite_ingot_custom"
+        amount: 1
+        name: "<gold>Custom Netherite Ingot</gold>"
+        environments: ["NETHER"]
+  
+  # Oraxen items
+  oraxen:
+    enabled: true
+    items:
+      - id: "oraxen_ruby"
+        amount: 5
+        name: "<red>Oraxen Ruby</red>"
+        environments: ["NORMAL"]
+      - id: "oraxen_sapphire"
+        amount: 5
+        name: "<blue>Oraxen Sapphire</blue>"
+        environments: ["NORMAL"]
+  
+  # Nexo items
+  nexo:
+    enabled: true
+    items:
+      - id: "nexo_ruby"
+        amount: 5
+        name: "<red>Nexo Ruby</red>"
+        environments: ["NORMAL"]
+  
+  # MythicMobs items
+  mythicmobs:
+    enabled: true
+    items:
+      - id: "mythic_ruby"
+        amount: 5
+        name: "<red>Mythic Ruby</red>"
+        environments: ["NORMAL"]
+  
+  # MythicCrucible items
+  mythiccrucible:
+    enabled: true
+    items:
+      - id: "crucible_ruby"
+        amount: 5
+        name: "<red>Crucible Ruby</red>"
+        environments: ["NORMAL"]
+  
+  # ModelEngine items
+  modelengine:
+    enabled: true
+    items:
+      - id: "modelengine_ruby"
+        amount: 5
+        name: "<red>ModelEngine Ruby</red>"
+        environments: ["NORMAL"]
+  
+  # ExecutableItems items
+  executableitems:
+    enabled: true
+    items:
+      - id: "executable_ruby"
+        amount: 5
+        name: "<red>Executable Ruby</red>"
+        environments: ["NORMAL"]
+  
+  # AdvancedItems items
+  advanceditems:
+    enabled: true
+    items:
+      - id: "advanced_ruby"
+        amount: 5
+        name: "<red>Advanced Ruby</red>"
+        environments: ["NORMAL"]
+  
+  # EcoItems items
+  ecoitems:
+    enabled: true
+    items:
+      - id: "eco_ruby"
+        amount: 5
+        name: "<red>Eco Ruby</red>"
+        environments: ["NORMAL"]
+
+# Cost scaling for item groups
+# Each group can have its own scaling
+scaling:
+  basic_overworld:
+    type: "LINEAR"
+    base-multiplier: 1.0
+    step-multiplier: 0.1
+  intermediate_overworld:
+    type: "LINEAR"
+    base-multiplier: 1.5
+    step-multiplier: 0.15
+  advanced_overworld:
+    type: "EXPONENTIAL"
+    base-multiplier: 2.0
+    multiplier: 1.3
+  basic_nether:
+    type: "LINEAR"
+    base-multiplier: 1.0
+    step-multiplier: 0.1
+  intermediate_nether:
+    type: "LINEAR"
+    base-multiplier: 1.5
+    step-multiplier: 0.15
+  advanced_nether:
+    type: "EXPONENTIAL"
+    base-multiplier: 2.0
+    multiplier: 1.3
+  basic_end:
+    type: "LINEAR"
+    base-multiplier: 1.0
+    step-multiplier: 0.1
+  intermediate_end:
+    type: "LINEAR"
+    base-multiplier: 1.5
+    step-multiplier: 0.15
+  advanced_end:
+    type: "EXPONENTIAL"
+    base-multiplier: 2.0
+    multiplier: 1.3
+
+# Default item groups per environment
+# These are used when no specific group is configured for a chunk
+defaults:
+  NORMAL: "basic_overworld"
+  NETHER: "basic_nether"
+  THE_END: "basic_end"
+
+# Zone/Biome-based block costs (amounts are scaled by difficulty: EASY / MEDIUM / HARD)
+zones:
+  plains:
+    name: "Plains"
+    money: 250
+    biomes: ["PLAINS", "SUNFLOWER_PLAINS", "MEADOW"]
+    items:
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "OAK_LOG"
+        amount: 16
+      - material: "DIRT"
+        amount: 32
+      - material: "WHEAT"
+        amount: 16
+      - material: "GRAVEL"
+        amount: 24
+      - material: "COAL"
+        amount: 12
+  forest:
+    name: "Forest"
+    money: 300
+    biomes: ["FOREST", "FLOWER_FOREST", "BIRCH_FOREST", "OLD_GROWTH_BIRCH_FOREST", "DARK_FOREST", "CHERRY_GROVE"]
+    items:
+      - material: "OAK_LOG"
+        amount: 24
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "BIRCH_LOG"
+        amount: 16
+      - material: "STICK"
+        amount: 32
+      - material: "APPLE"
+        amount: 6
+      - material: "DIRT"
+        amount: 32
+  taiga:
+    name: "Taiga"
+    money: 350
+    biomes: ["TAIGA", "SNOWY_TAIGA", "OLD_GROWTH_PINE_TAIGA", "OLD_GROWTH_SPRUCE_TAIGA", "GROVE"]
+    items:
+      - material: "SPRUCE_LOG"
+        amount: 24
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "COAL"
+        amount: 16
+      - material: "SWEET_BERRIES"
+        amount: 16
+      - material: "GRAVEL"
+        amount: 24
+      - material: "IRON_INGOT"
+        amount: 6
+  jungle:
+    name: "Jungle"
+    money: 450
+    biomes: ["JUNGLE", "SPARSE_JUNGLE", "BAMBOO_JUNGLE"]
+    items:
+      - material: "JUNGLE_LOG"
+        amount: 24
+      - material: "BAMBOO"
+        amount: 32
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "COCOA_BEANS"
+        amount: 12
+      - material: "MELON_SLICE"
+        amount: 16
+      - material: "VINE"
+        amount: 12
+  desert:
+    name: "Desert"
+    money: 350
+    biomes: ["DESERT"]
+    items:
+      - material: "SAND"
+        amount: 64
+      - material: "SANDSTONE"
+        amount: 32
+      - material: "CACTUS"
+        amount: 8
+      - material: "GLASS"
+        amount: 16
+      - material: "DEAD_BUSH"
+        amount: 4
+      - material: "BONE"
+        amount: 12
+  badlands:
+    name: "Badlands"
+    money: 500
+    biomes: ["BADLANDS", "ERODED_BADLANDS", "WOODED_BADLANDS"]
+    items:
+      - material: "RED_SAND"
+        amount: 48
+      - material: "TERRACOTTA"
+        amount: 32
+      - material: "GOLD_NUGGET"
+        amount: 18
+      - material: "RAW_GOLD"
+        amount: 6
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "COAL"
+        amount: 16
+  savanna:
+    name: "Savanna"
+    money: 350
+    biomes: ["SAVANNA", "SAVANNA_PLATEAU", "WINDSWEPT_SAVANNA"]
+    items:
+      - material: "ACACIA_LOG"
+        amount: 24
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "DIRT"
+        amount: 32
+      - material: "WHEAT"
+        amount: 16
+      - material: "RAW_COPPER"
+        amount: 12
+      - material: "COAL"
+        amount: 14
+  swamp:
+    name: "Swamp"
+    money: 400
+    biomes: ["SWAMP", "MANGROVE_SWAMP"]
+    items:
+      - material: "CLAY_BALL"
+        amount: 24
+      - material: "OAK_LOG"
+        amount: 24
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "SLIME_BALL"
+        amount: 4
+      - material: "LILY_PAD"
+        amount: 8
+      - material: "DIRT"
+        amount: 32
+  water:
+    name: "Ocean / River"
+    money: 350
+    biomes: ["OCEAN", "DEEP_OCEAN", "WARM_OCEAN", "LUKEWARM_OCEAN", "DEEP_LUKEWARM_OCEAN", "COLD_OCEAN", "DEEP_COLD_OCEAN", "FROZEN_OCEAN", "DEEP_FROZEN_OCEAN", "RIVER", "FROZEN_RIVER", "BEACH", "SNOWY_BEACH"]
+    items:
+      - material: "SAND"
+        amount: 48
+      - material: "KELP"
+        amount: 16
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "CLAY_BALL"
+        amount: 16
+      - material: "COD"
+        amount: 8
+      - material: "GRAVEL"
+        amount: 24
+  snow:
+    name: "Snowy Peaks"
+    money: 450
+    biomes: ["SNOWY_PLAINS", "ICE_SPIKES", "SNOWY_SLOPES", "FROZEN_PEAKS", "JAGGED_PEAKS"]
+    items:
+      - material: "SNOW_BLOCK"
+        amount: 32
+      - material: "ICE"
+        amount: 16
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "SPRUCE_LOG"
+        amount: 20
+      - material: "COAL"
+        amount: 16
+      - material: "STONE"
+        amount: 32
+  mountains:
+    name: "Mountains"
+    money: 500
+    biomes: ["WINDSWEPT_HILLS", "WINDSWEPT_GRAVELLY_HILLS", "WINDSWEPT_FOREST", "STONY_PEAKS", "STONY_SHORE"]
+    items:
+      - material: "STONE"
+        amount: 48
+      - material: "COAL"
+        amount: 16
+      - material: "IRON_INGOT"
+        amount: 8
+      - material: "GRAVEL"
+        amount: 32
+      - material: "COPPER_INGOT"
+        amount: 12
+      - material: "COBBLESTONE"
+        amount: 48
+  caves:
+    name: "Caves"
+    money: 600
+    biomes: ["LUSH_CAVES", "DRIPSTONE_CAVES", "DEEP_DARK"]
+    items:
+      - material: "DEEPSLATE"
+        amount: 48
+      - material: "IRON_INGOT"
+        amount: 10
+      - material: "COAL"
+        amount: 16
+      - material: "REDSTONE"
+        amount: 16
+      - material: "LAPIS_LAZULI"
+        amount: 12
+      - material: "AMETHYST_SHARD"
+        amount: 8
+  mushroom:
+    name: "Mushroom Fields"
+    money: 700
+    biomes: ["MUSHROOM_FIELDS"]
+    items:
+      - material: "MYCELIUM"
+        amount: 16
+      - material: "RED_MUSHROOM"
+        amount: 8
+      - material: "BROWN_MUSHROOM"
+        amount: 8
+      - material: "DIRT"
+        amount: 32
+      - material: "COBBLESTONE"
+        amount: 32
+  nether:
+    name: "Nether"
+    money: 750
+    biomes: ["NETHER_WASTES", "CRIMSON_FOREST", "WARPED_FOREST", "SOUL_SAND_VALLEY", "BASALT_DELTAS"]
+    items:
+      - material: "NETHERRACK"
+        amount: 64
+      - material: "QUARTZ"
+        amount: 16
+      - material: "GOLD_INGOT"
+        amount: 8
+      - material: "BASALT"
+        amount: 32
+      - material: "BLACKSTONE"
+        amount: 32
+      - material: "SOUL_SAND"
+        amount: 24
+  end:
+    name: "The End"
+    money: 1500
+    biomes: ["THE_END", "END_HIGHLANDS", "END_MIDLANDS", "SMALL_END_ISLANDS", "END_BARRENS"]
+    items:
+      - material: "END_STONE"
+        amount: 64
+      - material: "ENDER_PEARL"
+        amount: 8
+      - material: "CHORUS_FRUIT"
+        amount: 16
+      - material: "OBSIDIAN"
+        amount: 8
+      - material: "PURPUR_BLOCK"
+        amount: 24
+  default:
+    name: "Wilderness"
+    money: 300
+    biomes: []
+    items:
+      - material: "COBBLESTONE"
+        amount: 32
+      - material: "OAK_LOG"
+        amount: 16
+      - material: "DIRT"
+        amount: 32
+      - material: "STONE"
+        amount: 24
+      - material: "COAL"
+        amount: 12
+      - material: "GRAVEL"
+        amount: 24

@@ -1,0 +1,258 @@
+name: ChunkLock
+version: ${project.version}
+main: eu.anybooot.chunklock.ChunkLockPlugin
+api-version: '1.19'
+folia-supported: true
+load: POSTWORLD
+author: anybooot
+description: Advanced chunk-progression gamemode plugin for Paper/Purpur/Spigot/Folia 1.19.4-26.3+
+website: https://github.com/anybooot/ChunkLock
+
+depend:
+  - Vault
+  - PlaceholderAPI
+
+softdepend:
+  - ItemsAdder
+  - Oraxen
+  - Nexo
+  - MythicMobs
+  - MythicCrucible
+  - ModelEngine
+  - ExecutableItems
+  - AdvancedItems
+  - EcoItems
+
+commands:
+  chunk:
+    description: Main ChunkLock command
+    usage: /chunk <subcommand>
+    aliases: [chunklock, cl]
+    permission: chunklock.command.menu
+    permission-message: "%prefix% %no_permission%"
+
+permissions:
+  chunklock.*:
+    description: All ChunkLock permissions
+    default: op
+    children:
+      chunklock.command.*: true
+      chunklock.bypass: true
+      chunklock.update.notify: true
+  chunklock.command.*:
+    description: All ChunkLock commands
+    default: op
+    children:
+      chunklock.command.menu: true
+      chunklock.command.create: true
+      chunklock.command.create.stop: true
+      chunklock.command.points: true
+      chunklock.command.points.send: true
+      chunklock.command.points.top: true
+      chunklock.command.remove: true
+      chunklock.command.spawn: true
+      chunklock.command.setspawn: true
+      chunklock.command.warp: true
+      chunklock.command.setwarp: true
+      chunklock.command.delwarp: true
+      chunklock.command.quests: true
+      chunklock.command.visit: true
+      chunklock.command.visit.kick: true
+      chunklock.command.visit.ban: true
+      chunklock.command.visit.unban: true
+      chunklock.command.visit.bans: true
+      chunklock.command.review: true
+      chunklock.command.top: true
+      chunklock.command.friend.add: true
+      chunklock.command.friend.remove: true
+      chunklock.command.friend.accept: true
+      chunklock.command.friend.decline: true
+      chunklock.command.friend.leave: true
+      chunklock.command.help: true
+      chunklock.command.info: true
+      chunklock.command.list: true
+      chunklock.command.upgrade: true
+      chunklock.command.version: true
+      chunklock.command.settings: true
+      chunklock.command.admin: true
+      chunklock.command.admin.reload: true
+      chunklock.command.admin.points.give: true
+      chunklock.command.admin.points.take: true
+      chunklock.command.admin.points.check: true
+      chunklock.command.admin.timeabsence: true
+      chunklock.command.admin.unlock: true
+      chunklock.command.admin.lock: true
+      chunklock.command.admin.reset: true
+      chunklock.command.admin.setspawn: true
+      chunklock.command.admin.regenerate: true
+      chunklock.command.admin.upgrade.add: true
+      chunklock.command.admin.upgrade.remove: true
+      chunklock.command.admin.research: true
+      chunklock.command.admin.research.stop: true
+      chunklock.command.admin.friends.add: true
+      chunklock.command.admin.friends.remove: true
+  chunklock.command.menu:
+    description: Access main menu
+    default: true
+  chunklock.command.create:
+    description: Create a home
+    default: true
+  chunklock.command.create.stop:
+    description: Stop home creation
+    default: true
+  chunklock.command.points:
+    description: View chunk points
+    default: true
+  chunklock.command.points.send:
+    description: Send chunk points
+    default: true
+  chunklock.command.points.top:
+    description: View points leaderboard
+    default: true
+  chunklock.command.remove:
+    description: Remove home
+    default: true
+  chunklock.command.spawn:
+    description: Teleport to home spawn
+    default: true
+  chunklock.command.setspawn:
+    description: Set home spawn
+    default: true
+  chunklock.command.warp:
+    description: Use warps
+    default: true
+  chunklock.command.setwarp:
+    description: Create warp
+    default: true
+  chunklock.command.delwarp:
+    description: Delete warp
+    default: true
+  chunklock.command.quests:
+    description: Access quests
+    default: true
+  chunklock.command.visit:
+    description: Visit homes
+    default: true
+  chunklock.command.visit.kick:
+    description: Kick visitor
+    default: true
+  chunklock.command.visit.ban:
+    description: Ban visitor
+    default: true
+  chunklock.command.visit.unban:
+    description: Unban visitor
+    default: true
+  chunklock.command.visit.bans:
+    description: View bans
+    default: true
+  chunklock.command.review:
+    description: Review homes
+    default: true
+  chunklock.command.top:
+    description: View top homes
+    default: true
+  chunklock.command.friend.add:
+    description: Add friend
+    default: true
+  chunklock.command.friend.remove:
+    description: Remove friend
+    default: true
+  chunklock.command.friend.accept:
+    description: Accept friend request
+    default: true
+  chunklock.command.friend.decline:
+    description: Decline friend request
+    default: true
+  chunklock.command.friend.leave:
+    description: Leave team
+    default: true
+  chunklock.command.help:
+    description: Show help
+    default: true
+  chunklock.command.info:
+    description: Show home info
+    default: true
+  chunklock.command.list:
+    description: List homes
+    default: true
+  chunklock.command.upgrade:
+    description: Manage upgrades
+    default: true
+  chunklock.command.version:
+    description: Show version
+    default: true
+  chunklock.command.settings:
+    description: Manage chunk settings
+    default: true
+  chunklock.command.admin:
+    description: Admin commands
+    default: op
+  chunklock.command.admin.reload:
+    description: Reload config
+    default: op
+  chunklock.command.admin.points.give:
+    description: Give points
+    default: op
+  chunklock.command.admin.points.take:
+    description: Take points
+    default: op
+  chunklock.command.admin.points.check:
+    description: Check points
+    default: op
+  chunklock.command.admin.timeabsence:
+    description: Set inactivity override
+    default: op
+  chunklock.command.admin.unlock:
+    description: Force unlock chunk
+    default: op
+  chunklock.command.admin.lock:
+    description: Force lock chunk
+    default: op
+  chunklock.command.admin.reset:
+    description: Reset home
+    default: op
+  chunklock.command.admin.setspawn:
+    description: Set global spawn
+    default: op
+  chunklock.command.admin.regenerate:
+    description: Regenerate requirements
+    default: op
+  chunklock.command.admin.upgrade.add:
+    description: Add upgrade
+    default: op
+  chunklock.command.admin.upgrade.remove:
+    description: Remove upgrade
+    default: op
+  chunklock.command.admin.research:
+    description: Research biomes
+    default: op
+  chunklock.command.admin.research.stop:
+    description: Stop research
+    default: op
+  chunklock.command.admin.friends.add:
+    description: Force add friend
+    default: op
+  chunklock.command.admin.friends.remove:
+    description: Force remove friend
+    default: op
+  chunklock.bypass:
+    description: Bypass all restrictions
+    default: op
+  chunklock.update.notify:
+    description: Receive update notifications
+    default: op
+  chunklock.limit.*:
+    description: Chunk limit permissions
+    default: false
+  chunklock.limit.unlimited:
+    description: Unlimited chunks
+    default: op
+  chunklock.costchunk.reduction.*:
+    description: Chunk cost reduction permissions
+    default: false
+  chunklock.upgrade.reduction.*:
+    description: Upgrade cost reduction permissions
+    default: false
+  chunk.periodicpoints.*:
+    description: Periodic points permissions
+    default: false

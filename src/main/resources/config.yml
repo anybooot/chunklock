@@ -1,0 +1,232 @@
+# ChunkLock Configuration
+# Advanced chunk-progression gamemode plugin
+
+# Plugin language (en, pl, cs, de, es, fr, it, ro)
+language: "en"
+
+# Enable debug logging
+debug: false
+
+# Check for updates on startup
+check-updates: true
+
+# Modules - enable/disable individual features
+modules:
+  menu: true
+  chunk-points: true
+  create: true
+  remove: true
+  spawn: true
+  chunk-settings: true
+  visits: true
+  reviews: true
+  friends: true
+  warps: true
+  upgrades: true
+  quests: true
+  progression: true
+  inactivity-removal: true
+  nether: true
+
+# World settings
+worlds:
+  # Main world name (where homes are created)
+  main-world: "ChunkLock-world"
+  # Nether world name
+  nether-world: "ChunkLock-nether"
+  # End world name (for future use)
+  end-world: "ChunkLock-end"
+  # World where players are teleported when they delete their chunk
+  delete-spawn-world: "world"
+
+# Home creation settings
+home-creation:
+  # Minimum distance between homes (in chunks)
+  min-distance-chunks: 10
+  # Maximum search radius for biome search (in chunks)
+  max-search-radius-chunks: 500
+  # Starting chunk points given on home creation
+  starting-points: 100
+  # Allow players to stop biome search
+  allow-stop-search: true
+  # Biome search timeout (ticks)
+  search-timeout-ticks: 200
+
+# Chunk unlocking settings
+chunk-unlock:
+  # Difficulty for chunk purchase prices: EASY, MEDIUM, HARD
+  difficulty: "MEDIUM"
+  # Multipliers applied to both block amounts and Vault money per difficulty
+  difficulty-multipliers:
+    easy: 0.5
+    medium: 1.0
+    hard: 2.0
+  # Default maximum chunks you can buy in each direction (N/S/E/W) from your home chunk (0 = unlimited)
+  max-chunks-per-side: 25
+  # Points type: PERSONAL or TEAM
+  default-points-type: "TEAM"
+  # Maximum chunks a home can unlock (0 = unlimited, overridden by permissions)
+  max-chunks: 0
+  # Show holograms on locked chunk borders
+  show-holograms: true
+  # Hologram view range (blocks)
+  hologram-view-range: 32
+  # Hologram update interval (ticks)
+  hologram-update-interval: 20
+  # Border block material for locked chunks (e.g., GRAY_STAINED_GLASS, RED_STAINED_GLASS_PANE)
+  border-material: "GRAY_STAINED_GLASS"
+  # Border block data (for legacy reference)
+  border-data: 0
+  # Border wall height in blocks
+  border-height: 4
+  # Use particles on borders
+  use-particles: true
+  # Particle type
+  particle-type: "END_ROD"
+  # Particle count
+  particle-count: 2
+
+# Cost scaling settings
+cost-scaling:
+  # Scaling type: LINEAR or EXPONENTIAL
+  type: "LINEAR"
+  # Base cost for first chunk
+  base-cost: 10
+  # Step cost for linear scaling
+  step-cost: 5
+  # Multiplier for exponential scaling
+  multiplier: 1.5
+  # Maximum cost cap (0 = no cap)
+  max-cost: 0
+
+# Cost types configuration
+cost-types:
+  # Chunk Points cost (optional; set enabled: true to also require points)
+  chunk-points:
+    enabled: false
+    base: 1
+    step: 1
+  # Vault money cost
+  money:
+    enabled: true
+    base: 250
+    step: 100
+  # Experience levels cost
+  exp-levels:
+    enabled: false
+    base: 5
+    step: 2
+  # Zone-based block/item cost (defined in unlock-items.yml)
+  items:
+    enabled: true
+
+# Permission-based cost reductions
+cost-reductions:
+  # Permission: chunklock.costchunk.reduction.<key>
+  # Format: "permission_key": reduction_percent
+  vip: 10
+  mvp: 20
+  elite: 30
+
+# Permission-based chunk limits
+chunk-limits:
+  # Permission: chunklock.limit.<value>
+  # Format: "permission_key": max_chunks
+  default: 16
+  vip: 32
+  mvp: 64
+  elite: 96
+
+# Inactivity removal settings
+inactivity:
+  # Days of inactivity before home removal
+  days: 30
+  # Check interval (hours)
+  check-interval-hours: 24
+  # Warn players before removal (days)
+  warn-days: 7
+  # Enable inactivity removal
+  enabled: true
+
+# Nether settings
+nether:
+  name: "ChunkLock-nether"
+  generate-structures: true
+  seed: ""
+  difficulty: "NORMAL"
+  allocation:
+    min-distance-chunks: 6
+    max-search-radius-chunks: 64
+  portal:
+    search-radius: 6
+    creation-radius: 2
+    persistent-links: true
+  upgrades:
+    nether_access:
+      enabled: true
+      cost:
+        chunk-points: 500
+        money: 10000
+        exp-levels: 50
+
+# Periodic points settings
+periodic-points:
+  enabled: true
+  interval-minutes: 30
+  base-amount: 5
+  # Permission: chunk.periodicpoints.<amount>
+  permission-based: true
+
+# Database settings (also in database.yml)
+database:
+  auto-save:
+    enabled: true
+    interval: 300 # seconds
+
+# GUI settings
+gui:
+  # Items per page in paginated GUIs
+  items-per-page: 45
+  # Animation enabled
+  animated: true
+  # Sound on open
+  open-sound: "UI_BUTTON_CLICK"
+  # Sound on close
+  close-sound: "UI_BUTTON_CLICK"
+
+# Message settings
+messages:
+  # Use Adventure MiniMessage format
+  use-minimessage: true
+  # Prefix for all messages
+  prefix: "<gradient:#00ff88:#00ccff>ChunkLock</gradient> "
+  # No permission message
+  no-permission: "<red>You don't have permission to do that!</red>"
+  # Player not found
+  player-not-found: "<red>Player not found!</red>"
+  # Home not found
+  home-not-found: "<red>You don't have a home! Use /chunk create to create one.</red>"
+  # Already have home
+  already-have-home: "<red>You already have a home! Use /chunk remove to delete it first.</red>"
+  # Not in home world
+  not-in-home-world: "<red>You must be in your home world to do that!</red>"
+  # Chunk locked
+  chunk-locked: "<red>This chunk is locked! Unlock it first.</red>"
+  # Not enough points
+  not-enough-points: "<red>Not enough Chunk Points!</red>"
+  # Not enough money
+  not-enough-money: "<red>Not enough money!</red>"
+  # Not enough exp
+  not-enough-exp: "<red>Not enough experience levels!</red>"
+  # Missing items
+  missing-items: "<red>Missing required items!</red>"
+  # Chunk unlocked
+  chunk-unlocked: "<green>Chunk unlocked successfully!</green>"
+  # Home created
+  home-created: "<green>Home created successfully! You received <yellow>{points}</yellow> starting Chunk Points.</green>"
+  # Home removed
+  home-removed: "<green>Home removed successfully!</green>"
+  # Teleported to spawn
+  teleported-spawn: "<green>Teleported to your home spawn!</green>"
+  # Spawn set
+  spawn-set: "<green>Home spawn set!</green>"

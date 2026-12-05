@@ -1,0 +1,31 @@
+# ChunkLock Database Configuration
+# Supports SQLite and MySQL
+
+# Database type: sqlite or mysql
+type: "sqlite"
+
+# SQLite settings
+sqlite:
+  # Database file name (relative to plugin data folder)
+  file: "data.db"
+
+# MySQL settings
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "chunklock"
+  username: "root"
+  password: ""
+  # Additional JDBC parameters
+  parameters: "?useSSL=false&autoReconnect=true&serverTimezone=UTF-8&allowPublicKeyRetrieval=true"
+  # Connection pool settings
+  pool-size: 10
+  min-idle: 2
+
+# Table prefix (optional)
+table-prefix: "chunklock_"
+
+# Auto-save settings
+auto-save:
+  enabled: true
+  interval: 300 # seconds

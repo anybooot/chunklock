@@ -1,0 +1,582 @@
+# ChunkLock Progression Configuration
+
+# Progression system settings
+progression:
+  # Enable progression system
+  enabled: true
+  
+  # Starting points for new homes
+  starting-points: 100
+  
+  # Periodic points distribution
+  periodic:
+    enabled: true
+    interval-minutes: 30
+    base-amount: 5
+    # Permission-based bonus: chunk.periodicpoints.<amount>
+    permission-based: true
+    # Upgrade bonus multiplier
+    upgrade-bonus: true
+
+# Statistic rewards
+# When players reach certain vanilla statistic milestones, they get rewards
+statistic-rewards:
+  # Format: "statistic_name": { threshold: reward_config }
+  # Statistics: https://minecraft.wiki/w/Statistics
+  
+  # Mining statistics
+  "minecraft:mined:minecraft:diamond_ore":
+    - threshold: 10
+      rewards:
+        chunk-points: 10
+        money: 100
+        exp: 5
+      message: "<green>Mined 10 diamond ores! Reward: 10 Chunk Points</green>"
+    - threshold: 100
+      rewards:
+        chunk-points: 100
+        money: 1000
+        exp: 50
+      message: "<green>Mined 100 diamond ores! Reward: 100 Chunk Points</green>"
+    - threshold: 1000
+      rewards:
+        chunk-points: 1000
+        money: 10000
+        exp: 500
+      message: "<gold>Mined 1000 diamond ores! Reward: 1000 Chunk Points</gold>"
+  
+  "minecraft:mined:minecraft:ancient_debris":
+    - threshold: 1
+      rewards:
+        chunk-points: 50
+        money: 500
+        exp: 20
+      message: "<gold>Found ancient debris! Reward: 50 Chunk Points</gold>"
+    - threshold: 10
+      rewards:
+        chunk-points: 500
+        money: 5000
+        exp: 200
+      message: "<gold>Found 10 ancient debris! Reward: 500 Chunk Points</gold>"
+  
+  "minecraft:mined:minecraft:netherite_block":
+    - threshold: 1
+      rewards:
+        chunk-points: 100
+        money: 1000
+        exp: 50
+      message: "<gold>Mined netherite block! Reward: 100 Chunk Points</gold>"
+  
+  # Killing statistics
+  "minecraft:killed:minecraft:ender_dragon":
+    - threshold: 1
+      rewards:
+        chunk-points: 500
+        money: 10000
+        exp: 500
+      message: "<gradient:#ff6600:#ffaa00>Defeated the Ender Dragon! Reward: 500 Chunk Points</gradient>"
+    - threshold: 5
+      rewards:
+        chunk-points: 2000
+        money: 50000
+        exp: 2000
+      message: "<gradient:#ff6600:#ffaa00>Defeated the Ender Dragon 5 times! Reward: 2000 Chunk Points</gradient>"
+  
+  "minecraft:killed:minecraft:wither":
+    - threshold: 1
+      rewards:
+        chunk-points: 200
+        money: 5000
+        exp: 200
+      message: "<red>Defeated the Wither! Reward: 200 Chunk Points</red>"
+    - threshold: 10
+      rewards:
+        chunk-points: 1000
+        money: 25000
+        exp: 1000
+      message: "<red>Defeated the Wither 10 times! Reward: 1000 Chunk Points</red>"
+  
+  "minecraft:killed:minecraft:warden":
+    - threshold: 1
+      rewards:
+        chunk-points: 300
+        money: 5000
+        exp: 300
+      message: "<dark_green>Defeated the Warden! Reward: 300 Chunk Points</dark_green>"
+  
+  # Custom mob kills (mythicmobs, etc.)
+  "minecraft:killed:minecraft:zombie":
+    - threshold: 100
+      rewards:
+        chunk-points: 50
+        money: 500
+        exp: 20
+      message: "<green>Killed 100 zombies! Reward: 50 Chunk Points</green>"
+    - threshold: 1000
+      rewards:
+        chunk-points: 500
+        money: 5000
+        exp: 200
+      message: "<green>Killed 1000 zombies! Reward: 500 Chunk Points</green>"
+  
+  # Block placement
+  "minecraft:placed:minecraft:diamond_block":
+    - threshold: 1
+      rewards:
+        chunk-points: 20
+        money: 200
+        exp: 10
+      message: "<aqua>Placed a diamond block! Reward: 20 Chunk Points</aqua>"
+    - threshold: 64
+      rewards:
+        chunk-points: 500
+        money: 5000
+        exp: 200
+      message: "<aqua>Placed 64 diamond blocks! Reward: 500 Chunk Points</aqua>"
+  
+  # Crafting
+  "minecraft:crafted:minecraft:diamond_sword":
+    - threshold: 1
+      rewards:
+        chunk-points: 10
+        money: 100
+        exp: 5
+      message: "<gray>Crafted a diamond sword! Reward: 10 Chunk Points</gray>"
+  
+  "minecraft:crafted:minecraft:netherite_sword":
+    - threshold: 1
+      rewards:
+        chunk-points: 100
+        money: 1000
+        exp: 50
+      message: "<gold>Crafted a netherite sword! Reward: 100 Chunk Points</gold>"
+  
+  # Fishing
+  "minecraft:fished":
+    - threshold: 100
+      rewards:
+        chunk-points: 50
+        money: 500
+        exp: 20
+      message: "<blue>Caught 100 fish! Reward: 50 Chunk Points</blue>"
+    - threshold: 1000
+      rewards:
+        chunk-points: 500
+        money: 5000
+        exp: 200
+      message: "<blue>Caught 1000 fish! Reward: 500 Chunk Points</blue>"
+  
+  # Distance traveled
+  "minecraft:walk_one_cm":
+    - threshold: 1000000 # 10km
+      rewards:
+        chunk-points: 100
+        money: 1000
+        exp: 50
+      message: "<green>Walked 10km! Reward: 100 Chunk Points</green>"
+    - threshold: 10000000 # 100km
+      rewards:
+        chunk-points: 1000
+        money: 10000
+        exp: 500
+      message: "<gold>Walked 100km! Reward: 1000 Chunk Points</gold>"
+  
+  # Elytra flight
+  "minecraft:fly_one_cm":
+    - threshold: 1000000 # 10km
+      rewards:
+        chunk-points: 100
+        money: 1000
+        exp: 50
+      message: "<light_purple>Flown 10km with Elytra! Reward: 100 Chunk Points</light_purple>"
+    - threshold: 10000000 # 100km
+      rewards:
+        chunk-points: 1000
+        money: 10000
+        exp: 500
+      message: "<light_purple>Flown 100km with Elytra! Reward: 1000 Chunk Points</light_purple>"
+
+# Advancement rewards
+# When players complete certain advancements, they get rewards
+advancement-rewards:
+  # Format: "advancement_id": reward_config
+  
+  # Vanilla advancements
+  "minecraft:story/root":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<green>Advancement: Minecraft! Reward: 50 Chunk Points</green>"
+  
+  "minecraft:story/mine_stone":
+    rewards:
+      chunk-points: 10
+      money: 100
+      exp: 5
+    message: "<gray>Advancement: Stone Age! Reward: 10 Chunk Points</gray>"
+  
+  "minecraft:story/upgrade_tools":
+    rewards:
+      chunk-points: 20
+      money: 200
+      exp: 10
+    message: "<gray>Advancement: Getting an Upgrade! Reward: 20 Chunk Points</gray>"
+  
+  "minecraft:story/smelt_iron":
+    rewards:
+      chunk-points: 20
+      money: 200
+      exp: 10
+    message: "<gold>Advancement: Acquire Hardware! Reward: 20 Chunk Points</gold>"
+  
+  "minecraft:story/obtain_armor":
+    rewards:
+      chunk-points: 30
+      money: 300
+      exp: 15
+    message: "<gray>Advancement: Suit Up! Reward: 30 Chunk Points</gray>"
+  
+  "minecraft:story/lava_bucket":
+    rewards:
+      chunk-points: 20
+      money: 200
+      exp: 10
+    message: "<gold>Advancement: Hot Stuff! Reward: 20 Chunk Points</gold>"
+  
+  "minecraft:story/iron_tools":
+    rewards:
+      chunk-points: 30
+      money: 300
+      exp: 15
+    message: "<gray>Advancement: Isn't It Iron Pick? Reward: 30 Chunk Points</gray>"
+  
+  "minecraft:story/deflect_arrow":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<yellow>Advancement: Not Today, Thank You! Reward: 50 Chunk Points</yellow>"
+  
+  "minecraft:story/form_obsidian":
+    rewards:
+      chunk-points: 30
+      money: 300
+      exp: 15
+    message: "<dark_purple>Advancement: Ice Bucket Challenge! Reward: 30 Chunk Points</dark_purple>"
+  
+  "minecraft:story/mine_diamond":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<aqua>Advancement: Diamonds! Reward: 50 Chunk Points</aqua>"
+  
+  "minecraft:story/enter_the_nether":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<red>Advancement: We Need to Go Deeper! Reward: 100 Chunk Points</red>"
+  
+  "minecraft:story/shiny_gear":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<gold>Advancement: Cover Me in Diamonds! Reward: 50 Chunk Points</gold>"
+  
+  "minecraft:story/enchant_item":
+    rewards:
+      chunk-points: 30
+      money: 300
+      exp: 15
+    message: "<light_purple>Advancement: Enchanter! Reward: 30 Chunk Points</light_purple>"
+  
+  "minecraft:story/cure_zombie_villager":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<green>Advancement: Zombie Doctor! Reward: 100 Chunk Points</green>"
+  
+  "minecraft:story/follow_ender_eye":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<dark_purple>Advancement: Eye Spy! Reward: 100 Chunk Points</dark_purple>"
+  
+  "minecraft:story/enter_the_end":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<dark_purple>Advancement: The End? Reward: 200 Chunk Points</dark_purple>"
+  
+  "minecraft:story/kill_dragon":
+    rewards:
+      chunk-points: 500
+      money: 10000
+      exp: 500
+    message: "<gradient:#ff6600:#ffaa00>Advancement: Free the End! Reward: 500 Chunk Points</gradient>"
+  
+  "minecraft:story/elytra":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<light_purple>Advancement: The Next Generation! Reward: 200 Chunk Points</light_purple>"
+  
+  "minecraft:story/summon_wither":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<red>Advancement: Withering Heights! Reward: 200 Chunk Points</red>"
+  
+  "minecraft:story/kill_wither":
+    rewards:
+      chunk-points: 300
+      money: 5000
+      exp: 200
+    message: "<red>Advancement: The Beginning? Reward: 300 Chunk Points</red>"
+  
+  "minecraft:nether/root":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<red>Advancement: Nether! Reward: 50 Chunk Points</red>"
+  
+  "minecraft:nether/find_bastion":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<gold>Advancement: Those Were the Days! Reward: 100 Chunk Points</gold>"
+  
+  "minecraft:nether/find_fortress":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<red>Advancement: Hidden in the Depths! Reward: 100 Chunk Points</red>"
+  
+  "minecraft:nether/obtain_ancient_debris":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<gold>Advancement: Ancient Debris! Reward: 200 Chunk Points</gold>"
+  
+  "minecraft:nether/fast_travel":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<red>Advancement: Subspace Bubble! Reward: 100 Chunk Points</red>"
+  
+  "minecraft:nether/uneasy_alliance":
+    rewards:
+      chunk-points: 150
+      money: 1500
+      exp: 75
+    message: "<red>Advancement: Uneasy Alliance! Reward: 150 Chunk Points</red>"
+  
+  "minecraft:nether/loot_bastion":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<gold>Advancement: War Pigs! Reward: 100 Chunk Points</gold>"
+  
+  "minecraft:nether/use_lodestone":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<gray>Advancement: Country Lode, Take Me Home! Reward: 50 Chunk Points</gray>"
+  
+  "minecraft:nether/netherite_armor":
+    rewards:
+      chunk-points: 500
+      money: 10000
+      exp: 500
+    message: "<gold>Advancement: Cover Me in Debris! Reward: 500 Chunk Points</gold>"
+  
+  "minecraft:end/root":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<dark_purple>Advancement: The End! Reward: 100 Chunk Points</dark_purple>"
+  
+  "minecraft:end/kill_dragon":
+    rewards:
+      chunk-points: 500
+      money: 10000
+      exp: 500
+    message: "<gradient:#ff6600:#ffaa00>Advancement: Free the End! Reward: 500 Chunk Points</gradient>"
+  
+  "minecraft:end/dragon_egg":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<dark_purple>Advancement: The Next Generation! Reward: 200 Chunk Points</dark_purple>"
+  
+  "minecraft:end/enter_end_gateway":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<dark_purple>Advancement: Remote Getaway! Reward: 100 Chunk Points</dark_purple>"
+  
+  "minecraft:end/respawn_dragon":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<gradient:#ff6600:#ffaa00>Advancement: Respawn Dragon! Reward: 200 Chunk Points</gradient>"
+  
+  "minecraft:end/dragon_breath":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<dark_purple>Advancement: You Need a Mint! Reward: 100 Chunk Points</dark_purple>"
+  
+  "minecraft:end/find_end_city":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<dark_purple>Advancement: The City at the End of the Game! Reward: 200 Chunk Points</dark_purple>"
+  
+  "minecraft:end/elytra":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<light_purple>Advancement: Sky's the Limit! Reward: 200 Chunk Points</light_purple>"
+  
+  "minecraft:end/levitate":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<yellow>Advancement: Great View From Up Here! Reward: 50 Chunk Points</yellow>"
+
+# Adventure advancements
+  "minecraft:adventure/root":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<green>Advancement: Adventure! Reward: 50 Chunk Points</green>"
+  
+  "minecraft:adventure/kill_a_mob":
+    rewards:
+      chunk-points: 10
+      money: 100
+      exp: 5
+    message: "<red>Advancement: Monster Hunter! Reward: 10 Chunk Points</red>"
+  
+  "minecraft:adventure/kill_all_mobs":
+    rewards:
+      chunk-points: 1000
+      money: 20000
+      exp: 1000
+    message: "<gradient:#ff6600:#ffaa00>Advancement: Monsters Hunted! Reward: 1000 Chunk Points</gradient>"
+  
+  "minecraft:adventure/trade":
+    rewards:
+      chunk-points: 20
+      money: 200
+      exp: 10
+    message: "<green>Advancement: What a Deal! Reward: 20 Chunk Points</green>"
+  
+  "minecraft:adventure/sleep_in_bed":
+    rewards:
+      chunk-points: 10
+      money: 100
+      exp: 5
+    message: "<blue>Advancement: Sweet Dreams! Reward: 10 Chunk Points</blue>"
+  
+  "minecraft:adventure/hero_of_the_village":
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+    message: "<green>Advancement: Hero of the Village! Reward: 200 Chunk Points</green>"
+  
+  "minecraft:adventure/voluntary_exile":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<gray>Advancement: Voluntary Exile! Reward: 100 Chunk Points</gray>"
+  
+  "minecraft:adventure/throw_away_your_arms":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<gray>Advancement: Throw Away Your Arms! Reward: 50 Chunk Points</gray>"
+  
+  "minecraft:adventure/ol_betsy":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<gray>Advancement: Ol' Betsy! Reward: 50 Chunk Points</gray>"
+  
+  "minecraft:adventure/lightning_rod":
+    rewards:
+      chunk-points: 30
+      money: 300
+      exp: 15
+    message: "<gold>Advancement: Surge Protector! Reward: 30 Chunk Points</gold>"
+  
+  "minecraft:adventure/very_very_frightening":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<gold>Advancement: Very Very Frightening! Reward: 100 Chunk Points</gold>"
+  
+  "minecraft:adventure/sniper_duel":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<gray>Advancement: Sniper Duel! Reward: 100 Chunk Points</gray>"
+  
+  "minecraft:adventure/whos_the_pillager_now":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<gray>Advancement: Who's the Pillager Now? Reward: 100 Chunk Points</gray>"
+  
+  "minecraft:adventure/arbalistic":
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+    message: "<gray>Advancement: Arbalistic! Reward: 100 Chunk Points</gray>"
+  
+  "minecraft:adventure/two_birds_one_arrow":
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 20
+    message: "<gray>Advancement: Two Birds, One Arrow! Reward: 50 Chunk Points</gray>"
+  
+  "minecraft:adventure/adventuring_time":
+    rewards:
+      chunk-points: 500
+      money: 10000
+      exp: 500
+    message: "<gradient:#00ff88:#00ccff>Advancement: Adventuring Time! Reward: 500 Chunk Points</gradient>"

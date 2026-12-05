@@ -1,0 +1,576 @@
+# ChunkLock Quests Configuration
+
+# Quest system settings
+quests:
+  # Enable quest system
+  enabled: true
+  
+  # Daily quest reset time (24-hour format)
+  daily-reset: "00:00"
+  
+  # Weekly quest reset day (0=Sunday, 1=Monday, etc.)
+  weekly-reset-day: 0
+  weekly-reset-time: "00:00"
+  
+  # Maximum active quests per scope & category toggles
+  max-active-daily: 3
+  max-active-weekly: 2
+  max-active-monthly: 3
+  categories:
+    daily:
+      enabled: true
+      max-active: 3
+    weekly:
+      enabled: true
+      max-active: 2
+    monthly:
+      enabled: true
+      max-active: 3
+  
+  # Shared progress for team members
+  shared-progress: true
+  
+  # Shared claiming for team members
+  shared-claim: true
+  
+  # Auto-claim completed quests
+  auto-claim: false
+  
+  # Quest GUI settings
+  gui:
+    title: "<gradient:#00ff88:#00ccff>Quests</gradient>"
+    size: 54
+    slots:
+      daily: 10
+      weekly: 12
+      general: 14
+      back: 49
+    daily-item:
+      material: "CLOCK"
+      name: "<yellow>Daily Quests</yellow>"
+      lore:
+        - "<gray>Reset daily at %reset_time%</gray>"
+        - "<gray>Active: %active%/%max%</gray>"
+        - "<green>Click to view</green>"
+    weekly-item:
+      material: "CALENDAR"
+      name: "<gold>Weekly Quests</gold>"
+      lore:
+        - "<gray>Reset weekly on %reset_day%</gray>"
+        - "<gray>Active: %active%/%max%</gray>"
+        - "<green>Click to view</green>"
+    general-item:
+      material: "KNOWLEDGE_BOOK"
+      name: "<aqua>General Quests</aqua>"
+      lore:
+        - "<gray>One-time quests</gray>"
+        - "<gray>Active: %active%/%max%</gray>"
+        - "<green>Click to view</green>"
+
+# Quest definitions
+definitions:
+  # Daily quests
+  daily_mine_stone:
+    key: "daily_mine_stone"
+    name: "Stone Miner"
+    description: "Mine 64 stone blocks"
+    scope: "daily"
+    icon: "STONE"
+    type: "BREAK_BLOCK"
+    target: "minecraft:stone"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 64
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 20
+      money: 200
+      exp: 10
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  daily_mine_wood:
+    key: "daily_mine_wood"
+    name: "Lumberjack"
+    description: "Chop 32 logs"
+    scope: "daily"
+    icon: "OAK_LOG"
+    type: "BREAK_BLOCK"
+    target: "minecraft:oak_log"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 32
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 15
+      money: 150
+      exp: 5
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  daily_kill_mobs:
+    key: "daily_kill_mobs"
+    name: "Monster Hunter"
+    description: "Kill 20 hostile mobs"
+    scope: "daily"
+    icon: "IRON_SWORD"
+    type: "KILL_MOB"
+    target: "hostile"
+    target-kind: "CATEGORY"
+    target-is-custom: false
+    required: 20
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 25
+      money: 250
+      exp: 15
+      items: []
+      commands: []
+    random-reward:
+      enabled: true
+      random-item:
+        - "minecraft:iron_ingot:1-3"
+        - "minecraft:gold_ingot:1-2"
+        - "minecraft:emerald:1"
+      random-command: []
+  
+  daily_fish:
+    key: "daily_fish"
+    name: "Fisherman"
+    description: "Catch 10 fish"
+    scope: "daily"
+    icon: "COD"
+    type: "FISH"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 10
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 15
+      money: 150
+      exp: 10
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  daily_craft:
+    key: "daily_craft"
+    name: "Crafter"
+    description: "Craft 10 items"
+    scope: "daily"
+    icon: "CRAFTING_TABLE"
+    type: "CRAFT"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 10
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 10
+      money: 100
+      exp: 5
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  daily_place_blocks:
+    key: "daily_place_blocks"
+    name: "Builder"
+    description: "Place 64 blocks"
+    scope: "daily"
+    icon: "BRICKS"
+    type: "PLACE_BLOCK"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 64
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 15
+      money: 150
+      exp: 10
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  daily_unlock_chunk:
+    key: "daily_unlock_chunk"
+    name: "Expansionist"
+    description: "Unlock 1 chunk"
+    scope: "daily"
+    icon: "GLASS_PANE"
+    type: "UNLOCK_CHUNK"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 1
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 50
+      money: 500
+      exp: 25
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  daily_spend_points:
+    key: "daily_spend_points"
+    name: "Investor"
+    description: "Spend 100 Chunk Points"
+    scope: "daily"
+    icon: "EMERALD"
+    type: "SPEND_POINTS"
+    target: "chunk_points"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 100
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 20
+      money: 200
+      exp: 10
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  # Weekly quests
+  weekly_mine_diamonds:
+    key: "weekly_mine_diamonds"
+    name: "Diamond Miner"
+    description: "Mine 10 diamond ores"
+    scope: "weekly"
+    icon: "DIAMOND_ORE"
+    type: "BREAK_BLOCK"
+    target: "minecraft:diamond_ore"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 10
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+      items: []
+      commands: []
+    random-reward:
+      enabled: true
+      random-item:
+        - "minecraft:diamond:1-3"
+        - "minecraft:enchanted_book:1"
+      random-command: []
+  
+  weekly_kill_bosses:
+    key: "weekly_kill_bosses"
+    name: "Boss Slayer"
+    description: "Kill 3 bosses (Wither, Ender Dragon, Warden)"
+    scope: "weekly"
+    icon: "NETHER_STAR"
+    type: "KILL_MOB"
+    target: "boss"
+    target-kind: "CATEGORY"
+    target-is-custom: false
+    required: 3
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 500
+      money: 5000
+      exp: 250
+      items: []
+      commands: []
+    random-reward:
+      enabled: true
+      random-item:
+        - "minecraft:netherite_ingot:1"
+        - "minecraft:elytra:1"
+      random-command: []
+  
+  weekly_build:
+    key: "weekly_build"
+    name: "Master Builder"
+    description: "Place 1000 blocks"
+    scope: "weekly"
+    icon: "BRICKS"
+    type: "PLACE_BLOCK"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 1000
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  weekly_visit_homes:
+    key: "weekly_visit_homes"
+    name: "Explorer"
+    description: "Visit 5 different homes"
+    scope: "weekly"
+    icon: "MAP"
+    type: "VISIT_HOME"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 5
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 150
+      money: 1500
+      exp: 75
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  weekly_trade:
+    key: "weekly_trade"
+    name: "Merchant"
+    description: "Make 50 shop transactions"
+    scope: "weekly"
+    icon: "EMERALD"
+    type: "SHOP_TRANSACTION"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 50
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  # General quests (one-time)
+  general_first_home:
+    key: "general_first_home"
+    name: "New Beginnings"
+    description: "Create your first home"
+    scope: "monthly"
+    icon: "GRASS_BLOCK"
+    type: "CREATE_HOME"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 1
+    shared-progress: false
+    shared-claim: false
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  general_unlock_10:
+    key: "general_unlock_10"
+    name: "Expanding Horizons"
+    description: "Unlock 10 chunks"
+    scope: "monthly"
+    icon: "GLASS_PANE"
+    type: "UNLOCK_CHUNK"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 10
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 500
+      money: 5000
+      exp: 250
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  general_unlock_50:
+    key: "general_unlock_50"
+    name: "Territory Lord"
+    description: "Unlock 50 chunks"
+    scope: "monthly"
+    icon: "BEACON"
+    type: "UNLOCK_CHUNK"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 50
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 2000
+      money: 20000
+      exp: 1000
+      items: []
+      commands: []
+    random-reward:
+      enabled: true
+      random-item:
+        - "minecraft:beacon:1"
+      random-command: []
+  
+  general_reach_points:
+    key: "general_reach_points"
+    name: "Point Collector"
+    description: "Accumulate 10,000 Chunk Points"
+    scope: "monthly"
+    icon: "EMERALD_BLOCK"
+    type: "REACH_POINTS"
+    target: "chunk_points"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 10000
+    shared-progress: false
+    shared-claim: false
+    rewards:
+      chunk-points: 1000
+      money: 10000
+      exp: 500
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  general_make_friends:
+    key: "general_make_friends"
+    name: "Team Player"
+    description: "Have 5 friends in your home"
+    scope: "monthly"
+    icon: "PLAYER_HEAD"
+    type: "FRIEND_COUNT"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 5
+    shared-progress: false
+    shared-claim: false
+    rewards:
+      chunk-points: 200
+      money: 2000
+      exp: 100
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  general_create_shop:
+    key: "general_create_shop"
+    name: "Entrepreneur"
+    description: "Create your first player shop"
+    scope: "monthly"
+    icon: "CHEST"
+    type: "CREATE_SHOP"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 1
+    shared-progress: false
+    shared-claim: false
+    rewards:
+      chunk-points: 100
+      money: 1000
+      exp: 50
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  general_nether_access:
+    key: "general_nether_access"
+    name: "Nether Pioneer"
+    description: "Unlock your first Nether chunk"
+    scope: "monthly"
+    icon: "NETHERRACK"
+    type: "UNLOCK_NETHER_CHUNK"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 1
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 300
+      money: 3000
+      exp: 150
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  general_buy_upgrades:
+    key: "general_buy_upgrades"
+    name: "Upgrade Enthusiast"
+    description: "Purchase 5 upgrades"
+    scope: "monthly"
+    icon: "NETHERITE_INGOT"
+    type: "BUY_UPGRADES"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 5
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 300
+      money: 3000
+      exp: 150
+      items: []
+      commands: []
+    random-reward:
+      enabled: false
+  
+  general_complete_quests:
+    key: "general_complete_quests"
+    name: "Quest Master"
+    description: "Complete 100 quests total"
+    scope: "monthly"
+    icon: "KNOWLEDGE_BOOK"
+    type: "COMPLETE_QUESTS"
+    target: "any"
+    target-kind: "VANILLA"
+    target-is-custom: false
+    required: 100
+    shared-progress: true
+    shared-claim: true
+    rewards:
+      chunk-points: 1000
+      money: 10000
+      exp: 500
+      items: []
+      commands: []
+    random-reward:
+      enabled: true
+      random-item:
+        - "minecraft:enchanted_golden_apple:1"
+      random-command: []

@@ -1,0 +1,33 @@
+title: "<gradient:#00ff88:#00ccff>Quests</gradient>"
+size: 54
+items:
+  daily:
+    slot: 10
+    material: "CLOCK"
+    name: "<yellow>Daily Quests</yellow>"
+    lore:
+      - "<gray>Reset daily at %reset_time%</gray>"
+      - "<gray>Active: %daily_active%/%daily_max%</gray>"
+      - "<green>Click to view</green>"
+  weekly:
+    slot: 12
+    material: "FILLED_MAP"
+    name: "<gold>Weekly Quests</gold>"
+    lore:
+      - "<gray>Reset weekly on %reset_day%</gray>"
+      - "<gray>Active: %weekly_active%/%weekly_max%</gray>"
+      - "<green>Click to view</green>"
+  monthly:
+    slot: 14
+    material: "KNOWLEDGE_BOOK"
+    name: "<light_purple>Monthly Quests</light_purple>"
+    lore:
+      - "<gray>Reset monthly on the 1st</gray>"
+      - "<gray>Active: %monthly_active%/%monthly_max%</gray>"
+      - "<green>Click to view</green>"
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to main menu</gray>"

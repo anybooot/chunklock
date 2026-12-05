@@ -1,0 +1,10 @@
+title: "<gradient:#00ff88:#00ccff>Friend Permissions: %friend_name%</gradient>"
+size: 54
+items:
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to friends menu</gray>"
+  # Permission items will be dynamically populated (28 permissions)

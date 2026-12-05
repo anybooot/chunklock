@@ -1,0 +1,23 @@
+title: "<gradient:#00ff88:#00ccff>Reviews</gradient>"
+size: 54
+items:
+  positive:
+    slot: 20
+    material: "LIME_DYE"
+    name: "<green>Positive Review</green>"
+    lore:
+      - "<gray>Leave a positive review</gray>"
+      - "<green>Click to submit</green>"
+  negative:
+    slot: 24
+    material: "RED_DYE"
+    name: "<red>Negative Review</red>"
+    lore:
+      - "<gray>Leave a negative review</gray>"
+      - "<red>Click to submit</red>"
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to main menu</gray>"

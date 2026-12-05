@@ -1,0 +1,24 @@
+title: "<gradient:#00ff88:#00ccff>Warps</gradient>"
+size: 54
+items:
+  create_public:
+    slot: 40
+    material: "GREEN_DYE"
+    name: "<green>Create Public Warp</green>"
+    lore:
+      - "<gray>Create a warp visible to everyone</gray>"
+      - "<green>Click to create</green>"
+  create_private:
+    slot: 41
+    material: "YELLOW_DYE"
+    name: "<yellow>Create Private Warp</yellow>"
+    lore:
+      - "<gray>Create a warp visible only to your team</gray>"
+      - "<green>Click to create</green>"
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to main menu</gray>"
+  # Public and private warp items will be dynamically populated

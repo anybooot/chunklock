@@ -1,0 +1,112 @@
+title: "<gradient:#00ff88:#00ccff>ChunkLock - Main Menu</gradient>"
+size: 54
+items:
+  border:
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 50, 51, 52, 53]
+    material: "BLACK_STAINED_GLASS_PANE"
+    name: " "
+  create_home:
+    slot: 10
+    material: "GRASS_BLOCK"
+    name: "<green>Create Home</green>"
+    lore:
+      - "<gray>Select a biome and create your home</gray>"
+      - "<green>Click to start</green>"
+  quests:
+    slot: 12
+    material: "CLOCK"
+    name: "<yellow>Quests</yellow>"
+    lore:
+      - "<gray>View daily, weekly, and general quests</gray>"
+      - "<green>Click to open</green>"
+  upgrades:
+    slot: 14
+    material: "NETHERITE_INGOT"
+    name: "<gold>Upgrades</gold>"
+    lore:
+      - "<gray>Purchase upgrades for your home</gray>"
+      - "<green>Click to open</green>"
+  friends:
+    slot: 16
+    material: "PLAYER_HEAD"
+    name: "<aqua>Friends & Team</aqua>"
+    lore:
+      - "<gray>Manage your home team</gray>"
+      - "<green>Click to open</green>"
+  warps:
+    slot: 19
+    material: "ENDER_EYE"
+    name: "<light_purple>Warps</light_purple>"
+    lore:
+      - "<gray>Manage and teleport to warps</gray>"
+      - "<green>Click to open</green>"
+  visits:
+    slot: 21
+    material: "MAP"
+    name: "<blue>Visits</blue>"
+    lore:
+      - "<gray>Visit other homes</gray>"
+      - "<green>Click to open</green>"
+  chunk_settings:
+    slot: 28
+    material: "COMPARATOR"
+    name: "<aqua>Chunk Settings</aqua>"
+    lore:
+      - "<gray>Configure per-chunk settings</gray>"
+      - "<green>Click to open</green>"
+  top:
+    slot: 29
+    material: "DIAMOND"
+    name: "<gold>Top Islands</gold>"
+    lore:
+      - "<gray>View top homes & Chunk Points</gray>"
+      - "<green>Click to open</green>"
+  points:
+    slot: 31
+    material: "EMERALD"
+    name: "<green>Chunk Points</green>"
+    lore:
+      - "<gray>Balance: <yellow>%points%</yellow> points</gray>"
+      - "<green>Click to view</green>"
+  teleport_chunk:
+    slot: 33
+    material: "ENDER_PEARL"
+    name: "<blue>Teleport to Chunk</blue>"
+    lore:
+      - "<gray>Teleport to your chunk spawn</gray>"
+      - "<green>Click to teleport</green>"
+  setspawn:
+    slot: 34
+    material: "END_CRYSTAL"
+    name: "<yellow>Set Chunk Spawn</yellow>"
+    lore:
+      - "<gray>Set your chunk spawn location</gray>"
+      - "<green>Click to set</green>"
+  info:
+    slot: 38
+    material: "BOOK"
+    name: "<white>Home Info</white>"
+    lore:
+      - "<gray>Biome: <aqua>%home_biome%</aqua></gray>"
+      - "<gray>Unlocked Chunks: <green>%chunks_unlocked%</green>/<yellow>%chunks_limit%</yellow></gray>"
+      - "<green>Click for details</green>"
+  reviews:
+    slot: 40
+    material: "PAPER"
+    name: "<yellow>Reviews</yellow>"
+    lore:
+      - "<gray>Rate the home you are visiting</gray>"
+      - "<green>Click to open</green>"
+  delete_chunk:
+    slot: 42
+    material: "BARRIER"
+    name: "<red>Delete Chunk</red>"
+    lore:
+      - "<gray>Delete your chunk and reset it</gray>"
+      - "<red>Click to confirm</red>"
+  close:
+    slot: 49
+    material: "BARRIER"
+    name: "<red>Close</red>"
+    lore:
+      - "<gray>Close this menu</gray>"

@@ -1,0 +1,18 @@
+title: "<gradient:#00ff88:#00ccff>Select Biome</gradient>"
+size: 54
+items:
+  # Biome items will be dynamically populated from biomes.yml
+  # This is a template for the structure
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "<red>Back</red>"
+    lore:
+      - "<gray>Return to main menu</gray>"
+  search:
+    slot: 40
+    material: "COMPASS"
+    name: "<yellow>Search Biomes</yellow>"
+    lore:
+      - "<gray>Search for a specific biome</gray>"
+      - "<green>Click to search</green>"

@@ -1,0 +1,134 @@
+# ChunkLock Warps Configuration
+
+# Warp settings
+warps:
+  # Maximum public warps per home (can be increased with upgrades)
+  max-public: 5
+  
+  # Maximum private warps per home (can be increased with upgrades)
+  max-private: 10
+  
+  # Maximum total warps per home
+  max-total: 15
+  
+  # Require permission to create warps
+  require-permission: true
+  
+  # Permission for public warps
+  public-permission: "chunklock.command.setwarp"
+  
+  # Permission for private warps
+  private-permission: "chunklock.command.setwarp"
+  
+  # Warp cooldown (seconds)
+  cooldown: 5
+  
+  # Warmup time before teleport (seconds)
+  warmup: 3
+  
+  # Cancel warmup on movement
+  cancel-on-move: true
+  
+  # Cancel warmup on damage
+  cancel-on-damage: true
+  
+  # Allow warp from any world
+  cross-world: true
+  
+  # Warp cost (money)
+  cost: 0
+  
+  # Warp cost (chunk points)
+  points-cost: 0
+
+# Public warp settings
+public-warps:
+  # List in /chunk warp GUI
+  list-in-gui: true
+  
+  # Show in global warp list
+  show-global: true
+  
+  # Require visit permission to use
+  require-visit-permission: false
+
+# Private warp settings
+private-warps:
+  # Only visible to home team
+  team-only: true
+  
+  # Allow owner to teleport others to private warp
+  owner-can-tp-others: true
+
+# Warp GUI settings
+gui:
+  title: "<gradient:#00ff88:#00ccff>Warps</gradient>"
+  size: 54
+  slots:
+    public-warps: 10
+    private-warps: 19
+    create-public: 40
+    create-private: 41
+    back: 49
+  public-warp-item:
+    material: "ENDER_EYE"
+    name: "<green>%warp_name%</green>"
+    lore:
+      - "<gray>World: <white>%world%</white></gray>"
+      - "<gray>Location: <white>%x%, %y%, %z%</white></gray>"
+      - "<green>Click to teleport</green>"
+  private-warp-item:
+    material: "ENDER_PEARL"
+    name: "<yellow>%warp_name%</yellow>"
+    lore:
+      - "<gray>World: <white>%world%</white></gray>"
+      - "<gray>Location: <white>%x%, %y%, %z%</white></gray>"
+      - "<gray>Private warp</gray>"
+      - "<green>Click to teleport</green>"
+  create-public-item:
+    material: "GREEN_DYE"
+    name: "<green>Create Public Warp</green>"
+    lore:
+      - "<gray>Create a warp visible to everyone</gray>"
+      - "<green>Click to create</green>"
+  create-private-item:
+    material: "YELLOW_DYE"
+    name: "<yellow>Create Private Warp</yellow>"
+    lore:
+      - "<gray>Create a warp visible only to your team</gray>"
+      - "<green>Click to create</green>"
+
+# Warp edit GUI
+edit-gui:
+  title: "<gradient:#00ff88:#00ccff>Edit Warp: %warp_name%</gradient>"
+  size: 27
+  slots:
+    rename: 10
+    toggle-public: 12
+    set-icon: 14
+    delete: 16
+    back: 26
+  rename-item:
+    material: "NAME_TAG"
+    name: "<yellow>Rename Warp</yellow>"
+    lore:
+      - "<gray>Current: <white>%warp_name%</white></gray>"
+      - "<green>Click to rename</green>"
+  toggle-public-item:
+    material: "ITEM_FRAME"
+    name: "<yellow>Toggle Public/Private</yellow>"
+    lore:
+      - "<gray>Current: <white>%visibility%</white></gray>"
+      - "<green>Click to toggle</green>"
+  set-icon-item:
+    material: "PAINTING"
+    name: "<yellow>Set Icon</yellow>"
+    lore:
+      - "<gray>Hold the item you want as icon</gray>"
+      - "<green>Click to set</green>"
+  delete-item:
+    material: "BARRIER"
+    name: "<red>Delete Warp</red>"
+    lore:
+      - "<gray>This cannot be undone!</gray>"
+      - "<red>Click to delete</red>"

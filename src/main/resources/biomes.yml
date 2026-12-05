@@ -1,0 +1,431 @@
+# ChunkLock Biomes Configuration
+# Biomes available for home creation
+
+biomes:
+  # Plains biomes
+  plains:
+    name: "Plains"
+    display-name: "<green>Plains</green>"
+    description: "<gray>Flat grasslands with occasional trees</gray>"
+    icon: "GRASS_BLOCK"
+    weight: 100
+    categories: ["overworld", "flat", "easy"]
+  
+  sunflower_plains:
+    name: "Sunflower Plains"
+    display-name: "<yellow>Sunflower Plains</yellow>"
+    description: "<gray>Plains filled with sunflowers</gray>"
+    icon: "SUNFLOWER"
+    weight: 50
+    categories: ["overworld", "flat", "flowery"]
+  
+  forest:
+    name: "Forest"
+    display-name: "<dark_green>Forest</dark_green>"
+    description: "<gray>Dense oak and birch trees</gray>"
+    icon: "OAK_LOG"
+    weight: 100
+    categories: ["overworld", "trees", "wood"]
+  
+  flower_forest:
+    name: "Flower Forest"
+    display-name: "<light_purple>Flower Forest</light_purple>"
+    description: "<gray>Forest with many flowers</gray>"
+    icon: "POPPY"
+    weight: 30
+    categories: ["overworld", "trees", "flowery"]
+  
+  birch_forest:
+    name: "Birch Forest"
+    display-name: "<white>Birch Forest</white>"
+    description: "<gray>Forest with tall birch trees</gray>"
+    icon: "BIRCH_LOG"
+    weight: 50
+    categories: ["overworld", "trees", "wood"]
+  
+  dark_forest:
+    name: "Dark Forest"
+    display-name: "<dark_green>Dark Forest</dark_green>"
+    description: "<gray>Dense dark oak trees with mushrooms</gray>"
+    icon: "DARK_OAK_LOG"
+    weight: 40
+    categories: ["overworld", "trees", "dark"]
+  
+  taiga:
+    name: "Taiga"
+    display-name: "<green>Taiga</green>"
+    description: "<gray>Spruce forest with ferns</gray>"
+    icon: "SPRUCE_LOG"
+    weight: 60
+    categories: ["overworld", "trees", "cold", "wood"]
+  
+  snowy_taiga:
+    name: "Snowy Taiga"
+    display-name: "<white>Snowy Taiga</white>"
+    description: "<gray>Snow-covered spruce forest</gray>"
+    icon: "SNOW_BLOCK"
+    weight: 30
+    categories: ["overworld", "trees", "cold", "snow"]
+  
+  old_growth_taiga:
+    name: "Old Growth Taiga"
+    display-name: "<dark_green>Old Growth Taiga</dark_green>"
+    description: "<gray>Massive spruce trees</gray>"
+    icon: "SPRUCE_LOG"
+    weight: 20
+    categories: ["overworld", "trees", "cold", "wood", "rare"]
+  
+  jungle:
+    name: "Jungle"
+    display-name: "<green>Jungle</green>"
+    description: "<gray>Tall jungle trees with vines and cocoa</gray>"
+    icon: "JUNGLE_LOG"
+    weight: 30
+    categories: ["overworld", "trees", "vines", "exotic"]
+  
+  sparse_jungle:
+    name: "Sparse Jungle"
+    display-name: "<green>Sparse Jungle</green>"
+    description: "<gray>Less dense jungle</gray>"
+    icon: "JUNGLE_LOG"
+    weight: 20
+    categories: ["overworld", "trees", "exotic"]
+  
+  bamboo_jungle:
+    name: "Bamboo Jungle"
+    display-name: "<green>Bamboo Jungle</green>"
+    description: "<gray>Jungle with lots of bamboo</gray>"
+    icon: "BAMBOO_BLOCK"
+    weight: 15
+    categories: ["overworld", "trees", "bamboo", "exotic"]
+  
+  swamp:
+    name: "Swamp"
+    display-name: "<dark_green>Swamp</dark_green>"
+    description: "<gray>Shallow water with oak trees and lily pads</gray>"
+    icon: "LILY_PAD"
+    weight: 40
+    categories: ["overworld", "water", "flat"]
+  
+  mangrove_swamp:
+    name: "Mangrove Swamp"
+    display-name: "<dark_green>Mangrove Swamp</dark_green>"
+    description: "<gray>Dense mangrove trees with mud</gray>"
+    icon: "MANGROVE_LOG"
+    weight: 15
+    categories: ["overworld", "water", "exotic"]
+  
+  savanna:
+    name: "Savanna"
+    display-name: "<gold>Savanna</gold>"
+    description: "<gray>Acacia trees with tall grass</gray>"
+    icon: "ACACIA_LOG"
+    weight: 50
+    categories: ["overworld", "trees", "flat", "warm"]
+  
+  savanna_plateau:
+    name: "Savanna Plateau"
+    display-name: "<gold>Savanna Plateau</gold>"
+    description: "<gray>Elevated savanna terrain</gray>"
+    icon: "ACACIA_LOG"
+    weight: 20
+    categories: ["overworld", "trees", "hills", "warm"]
+  
+  windswept_savanna:
+    name: "Windswept Savanna"
+    display-name: "<gold>Windswept Savanna</gold>"
+    description: "<gray>Dramatic savanna cliffs</gray>"
+    icon: "ACACIA_LOG"
+    weight: 10
+    categories: ["overworld", "trees", "hills", "warm", "rare"]
+  
+  desert:
+    name: "Desert"
+    display-name: "<gold>Desert</gold>"
+    description: "<gray>Sand dunes with cacti and dead bushes</gray>"
+    icon: "SAND"
+    weight: 60
+    categories: ["overworld", "flat", "warm", "sand"]
+  
+  badlands:
+    name: "Badlands"
+    display-name: "<red>Badlands</red>"
+    description: "<gray>Colorful terracotta formations</gray>"
+    icon: "RED_SAND"
+    weight: 20
+    categories: ["overworld", "hills", "warm", "rare", "colorful"]
+  
+  eroded_badlands:
+    name: "Eroded Badlands"
+    display-name: "<red>Eroded Badlands</red>"
+    description: "<gray>Tall terracotta spires</gray>"
+    icon: "TERRACOTTA"
+    weight: 10
+    categories: ["overworld", "hills", "warm", "rare", "colorful"]
+  
+  wooded_badlands:
+    name: "Wooded Badlands"
+    display-name: "<red>Wooded Badlands</red>"
+    description: "<gray>Badlands with oak trees</gray>"
+    icon: "OAK_LOG"
+    weight: 10
+    categories: ["overworld", "trees", "warm", "rare"]
+  
+  beach:
+    name: "Beach"
+    display-name: "<yellow>Beach</yellow>"
+    description: "<gray>Sandy shore next to ocean</gray>"
+    icon: "SAND"
+    weight: 40
+    categories: ["overworld", "water", "flat", "sand"]
+  
+  snowy_beach:
+    name: "Snowy Beach"
+    display-name: "<white>Snowy Beach</white>"
+    description: "<gray>Snow-covered beach</gray>"
+    icon: "SNOW_BLOCK"
+    weight: 15
+    categories: ["overworld", "water", "flat", "snow", "cold"]
+  
+  stony_shore:
+    name: "Stony Shore"
+    display-name: "<gray>Stony Shore</gray>"
+    description: "<gray>Rocky coastline</gray>"
+    icon: "STONE"
+    weight: 20
+    categories: ["overworld", "water", "stone"]
+  
+  river:
+    name: "River"
+    display-name: "<blue>River</blue>"
+    description: "<gray>Flowing water through land</gray>"
+    icon: "WATER_BUCKET"
+    weight: 30
+    categories: ["overworld", "water"]
+  
+  frozen_river:
+    name: "Frozen River"
+    display-name: "<aqua>Frozen River</aqua>"
+    description: "<gray>Ice-covered river</gray>"
+    icon: "ICE"
+    weight: 15
+    categories: ["overworld", "water", "cold", "ice"]
+  
+  ocean:
+    name: "Ocean"
+    display-name: "<blue>Ocean</blue>"
+    description: "<gray>Deep open water</gray>"
+    icon: "WATER_BUCKET"
+    weight: 20
+    categories: ["overworld", "water", "deep"]
+  
+  deep_ocean:
+    name: "Deep Ocean"
+    display-name: "<dark_blue>Deep Ocean</dark_blue>"
+    description: "<gray>Very deep ocean with monuments</gray>"
+    icon: "WATER_BUCKET"
+    weight: 10
+    categories: ["overworld", "water", "deep", "rare"]
+  
+  lukewarm_ocean:
+    name: "Lukewarm Ocean"
+    display-name: "<blue>Lukewarm Ocean</blue>"
+    description: "<gray>Temperate ocean with coral</gray>"
+    icon: "CORAL_BLOCK"
+    weight: 15
+    categories: ["overworld", "water", "coral"]
+  
+  warm_ocean:
+    name: "Warm Ocean"
+    display-name: "<gold>Warm Ocean</gold>"
+    description: "<gray>Tropical ocean with coral reefs</gray>"
+    icon: "CORAL_BLOCK"
+    weight: 15
+    categories: ["overworld", "water", "coral", "warm"]
+  
+  cold_ocean:
+    name: "Cold Ocean"
+    display-name: "<aqua>Cold Ocean</aqua>"
+    description: "<gray>Cold ocean with kelp</gray>"
+    icon: "KELP"
+    weight: 15
+    categories: ["overworld", "water", "cold"]
+  
+  frozen_ocean:
+    name: "Frozen Ocean"
+    display-name: "<white>Frozen Ocean</white>"
+    description: "<gray>Ice-covered ocean</gray>"
+    icon: "PACKED_ICE"
+    weight: 10
+    categories: ["overworld", "water", "cold", "ice"]
+  
+  deep_frozen_ocean:
+    name: "Deep Frozen Ocean"
+    display-name: "<white>Deep Frozen Ocean</white>"
+    description: "<gray>Deep ice-covered ocean</gray>"
+    icon: "BLUE_ICE"
+    weight: 5
+    categories: ["overworld", "water", "cold", "ice", "rare"]
+  
+  mushroom_fields:
+    name: "Mushroom Fields"
+    display-name: "<light_purple>Mushroom Fields</light_purple>"
+    description: "<gray>Rare biome with giant mushrooms</gray>"
+    icon: "RED_MUSHROOM_BLOCK"
+    weight: 5
+    categories: ["overworld", "rare", "exotic", "mushrooms"]
+  
+  # Nether biomes
+  nether_wastes:
+    name: "Nether Wastes"
+    display-name: "<red>Nether Wastes</red>"
+    description: "<gray>Classic nether terrain</gray>"
+    icon: "NETHERRACK"
+    weight: 100
+    categories: ["nether", "common"]
+  
+  crimson_forest:
+    name: "Crimson Forest"
+    display-name: "<red>Crimson Forest</red>"
+    description: "<gray>Red forest with crimson trees</gray>"
+    icon: "CRIMSON_STEM"
+    weight: 50
+    categories: ["nether", "trees", "wood"]
+  
+  warped_forest:
+    name: "Warped Forest"
+    display-name: "<dark_aqua>Warped Forest</dark_aqua>"
+    description: "<gray>Blue forest with warped trees</gray>"
+    icon: "WARPED_STEM"
+    weight: 50
+    categories: ["nether", "trees", "wood"]
+  
+  soulsand_valley:
+    name: "Soul Sand Valley"
+    display-name: "<gray>Soul Sand Valley</gray>"
+    description: "<gray>Valley of soul sand and basalt</gray>"
+    icon: "SOUL_SAND"
+    weight: 30
+    categories: ["nether", "flat", "dangerous"]
+  
+  basalt_deltas:
+    name: "Basalt Deltas"
+    display-name: "<dark_gray>Basalt Deltas</dark_gray>"
+    description: "<gray>Volcanic basalt terrain</gray>"
+    icon: "BASALT"
+    weight: 30
+    categories: ["nether", "hills", "dangerous"]
+  
+  # End biomes
+  the_end:
+    name: "The End"
+    display-name: "<dark_purple>The End</dark_purple>"
+    description: "<gray>End dimension main island</gray>"
+    icon: "END_STONE"
+    weight: 100
+    categories: ["end", "main"]
+  
+  end_highlands:
+    name: "End Highlands"
+    display-name: "<purple>End Highlands</purple>"
+    description: "<gray>End islands with chorus plants</gray>"
+    icon: "CHORUS_PLANT"
+    weight: 50
+    categories: ["end", "islands"]
+  
+  end_midlands:
+    name: "End Midlands"
+    display-name: "<purple>End Midlands</purple>"
+    description: "<gray>Medium end islands</gray>"
+    icon: "END_STONE"
+    weight: 50
+    categories: ["end", "islands"]
+  
+  small_end_islands:
+    name: "Small End Islands"
+    display-name: "<purple>Small End Islands</purple>"
+    description: "<gray>Tiny end islands</gray>"
+    icon: "END_STONE"
+    weight: 30
+    categories: ["end", "islands", "small"]
+
+# Biome categories for filtering in GUI
+categories:
+  overworld:
+    name: "Overworld"
+    icon: "GRASS_BLOCK"
+  nether:
+    name: "Nether"
+    icon: "NETHERRACK"
+  end:
+    name: "The End"
+    icon: "END_STONE"
+  flat:
+    name: "Flat Terrain"
+    icon: "GRASS_BLOCK"
+  hills:
+    name: "Hilly Terrain"
+    icon: "STONE"
+  trees:
+    name: "Forested"
+    icon: "OAK_LOG"
+  water:
+    name: "Water/Rivers"
+    icon: "WATER_BUCKET"
+  cold:
+    name: "Cold/Snowy"
+    icon: "SNOW_BLOCK"
+  warm:
+    name: "Warm/Hot"
+    icon: "SAND"
+  rare:
+    name: "Rare Biomes"
+    icon: "EMERALD"
+  exotic:
+    name: "Exotic"
+    icon: "DIAMOND"
+  wood:
+    name: "Good for Wood"
+    icon: "OAK_LOG"
+  sand:
+    name: "Sandy"
+    icon: "SAND"
+  ice:
+    name: "Icy"
+    icon: "ICE"
+  coral:
+    name: "Coral Reefs"
+    icon: "CORAL_BLOCK"
+  mushrooms:
+    name: "Mushrooms"
+    icon: "RED_MUSHROOM_BLOCK"
+  bamboo:
+    name: "Bamboo"
+    icon: "BAMBOO_BLOCK"
+  vines:
+    name: "Vines"
+    icon: "VINE"
+  flowery:
+    name: "Flowery"
+    icon: "POPPY"
+  dark:
+    name: "Dark"
+    icon: "DARK_OAK_LOG"
+  colorful:
+    name: "Colorful"
+    icon: "TERRACOTTA"
+  dangerous:
+    name: "Dangerous"
+    icon: "MAGMA_BLOCK"
+  islands:
+    name: "Islands"
+    icon: "END_STONE"
+  main:
+    name: "Main Island"
+    icon: "DRAGON_EGG"
+  deep:
+    name: "Deep Ocean"
+    icon: "WATER_BUCKET"
+  small:
+    name: "Small Islands"
+    icon: "END_STONE"

@@ -1,0 +1,603 @@
+# ChunkLock Upgrades Configuration
+# Home upgrades that can be purchased with chunk points, money, or items
+
+# Upgrade system settings
+upgrades:
+  # Enable upgrade system
+  enabled: true
+  
+  # GUI settings
+  gui:
+    title: "<gradient:#00ff88:#00ccff>Upgrades</gradient>"
+    size: 54
+    slots:
+      start: 10
+    upgrade-item:
+      material: "NETHERITE_INGOT"
+      name: "<green>%name%</green>"
+      lore:
+        - "<gray>%description%</gray>"
+        - "<gray>Level: <yellow>%level%</yellow>/<yellow>%max_level%</yellow></gray>"
+        - "<gray>Cost: <yellow>%cost%</yellow></gray>"
+        - "<green>Click to purchase</green>"
+      maxed-item:
+        material: "NETHERITE_BLOCK"
+        name: "<gold>%name%</gold>"
+        lore:
+          - "<gray>%description%</gray>"
+          - "<gray>Level: <yellow>%level%</yellow>/<yellow>%max_level%</yellow></gray>"
+          - "<green>MAX LEVEL REACHED</green>"
+      locked-item:
+        material: "GRAY_STAINED_GLASS_PANE"
+        name: "<dark_gray>%name%</dark_gray>"
+        lore:
+          - "<gray>%description%</gray>"
+          - "<red>Locked - Requires: %requirement%</red>"
+
+# Upgrade definitions
+definitions:
+  # Hopper limit upgrade (default 3 hoppers across all unlocked chunks)
+  hopper_limit:
+    name: "Hopper Limit"
+    description: "Increase maximum hoppers across all your unlocked chunks"
+    icon: "HOPPER"
+    category: "utility"
+    default-value: 3
+    max-level: 5
+    base-cost:
+      chunk-points: 100
+      money: 1000
+      exp-levels: 0
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 100
+        money: 1000
+        exp-levels: 0
+    # Optional per-level cost overrides:
+    # levels:
+    #   1:
+    #     chunk-points: 100
+    #     money: 1000
+    effect:
+      type: "HOPPER_LIMIT"
+      value-per-level: 3
+    requirements: []
+
+  # Friend limit upgrade
+  friend_limit:
+    name: "Friend Limit"
+    description: "Increase maximum friends in your home"
+    icon: "PLAYER_HEAD"
+    category: "social"
+    max-level: 10
+    base-cost:
+      chunk-points: 100
+      money: 1000
+      exp-levels: 10
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 50
+        money: 500
+        exp-levels: 5
+    effect:
+      type: "FRIEND_LIMIT"
+      value-per-level: 2
+    requirements: []
+  
+  # Warp limit upgrade
+  warp_limit:
+    name: "Warp Limit"
+    description: "Increase maximum warps in your home"
+    icon: "ENDER_EYE"
+    category: "utility"
+    max-level: 10
+    base-cost:
+      chunk-points: 150
+      money: 1500
+      exp-levels: 15
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 75
+        money: 750
+        exp-levels: 7
+    effect:
+      type: "WARP_LIMIT"
+      value-per-level: 2
+    requirements: []
+  
+  # Public warp limit upgrade
+  public_warp_limit:
+    name: "Public Warp Limit"
+    description: "Increase maximum public warps"
+    icon: "ENDER_EYE"
+    category: "utility"
+    max-level: 5
+    base-cost:
+      chunk-points: 200
+      money: 2000
+      exp-levels: 20
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 100
+        money: 1000
+        exp-levels: 10
+    effect:
+      type: "PUBLIC_WARP_LIMIT"
+      value-per-level: 1
+    requirements: []
+  
+  # Chunk discount upgrade
+  chunk_discount:
+    name: "Chunk Discount"
+    description: "Reduce chunk unlocking costs"
+    icon: "EMERALD"
+    category: "economy"
+    max-level: 10
+    base-cost:
+      chunk-points: 500
+      money: 5000
+      exp-levels: 50
+    cost-scaling:
+      type: "EXPONENTIAL"
+      multiplier: 1.5
+    effect:
+      type: "CHUNK_DISCOUNT"
+      value-per-level: 2 # percent per level
+    requirements: []
+  
+  # Periodic points boost upgrade
+  periodic_points_boost:
+    name: "Periodic Points Boost"
+    description: "Increase periodic chunk points gain"
+    icon: "CLOCK"
+    category: "economy"
+    max-level: 10
+    base-cost:
+      chunk-points: 300
+      money: 3000
+      exp-levels: 30
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 150
+        money: 1500
+        exp-levels: 15
+    effect:
+      type: "PERIODIC_POINTS_BOOST"
+      value-per-level: 1 # additional points per interval
+    requirements: []
+  
+  # Nether access upgrade
+  nether_access:
+    name: "Nether Access"
+    description: "Unlock ability to access the Nether dimension"
+    icon: "NETHERRACK"
+    category: "dimension"
+    max-level: 1
+    base-cost:
+      chunk-points: 500
+      money: 10000
+      exp-levels: 50
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 0
+        money: 0
+        exp-levels: 0
+    effect:
+      type: "NETHER_ACCESS"
+      value-per-level: 1
+    requirements: []
+  
+  # Shop limit upgrade
+  shop_limit:
+    name: "Shop Limit"
+    description: "Increase maximum player shops"
+    icon: "CHEST"
+    category: "economy"
+    max-level: 5
+    base-cost:
+      chunk-points: 200
+      money: 2000
+      exp-levels: 20
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 100
+        money: 1000
+        exp-levels: 10
+    effect:
+      type: "SHOP_LIMIT"
+      value-per-level: 1
+    requirements: []
+  
+  # Chunk limit upgrade
+  chunk_limit:
+    name: "Chunk Limit"
+    description: "Increase maximum unlockable chunks"
+    icon: "GLASS_PANE"
+    category: "progression"
+    max-level: 10
+    base-cost:
+      chunk-points: 1000
+      money: 10000
+      exp-levels: 100
+    cost-scaling:
+      type: "EXPONENTIAL"
+      multiplier: 1.5
+    effect:
+      type: "CHUNK_LIMIT"
+      value-per-level: 5
+    requirements: []
+  
+  # Visitor limit upgrade
+  visitor_limit:
+    name: "Visitor Limit"
+    description: "Increase maximum tracked visitors"
+    icon: "MAP"
+    category: "social"
+    max-level: 5
+    base-cost:
+      chunk-points: 100
+      money: 1000
+      exp-levels: 10
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 50
+        money: 500
+        exp-levels: 5
+    effect:
+      type: "VISITOR_LIMIT"
+      value-per-level: 100
+    requirements: []
+  
+  # Spawn protection upgrade
+  spawn_protection:
+    name: "Spawn Protection"
+    description: "Increase spawn protection radius"
+    icon: "BEACON"
+    category: "protection"
+    max-level: 5
+    base-cost:
+      chunk-points: 200
+      money: 2000
+      exp-levels: 20
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 100
+        money: 1000
+        exp-levels: 10
+    effect:
+      type: "SPAWN_PROTECTION"
+      value-per-level: 5 # blocks
+    requirements: []
+  
+  # Mob spawning control upgrade
+  mob_control:
+    name: "Mob Control"
+    description: "Control mob spawning in your chunks"
+    icon: "SPAWNER"
+    category: "protection"
+    max-level: 3
+    base-cost:
+      chunk-points: 300
+      money: 3000
+      exp-levels: 30
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 150
+        money: 1500
+        exp-levels: 15
+    effect:
+      type: "MOB_CONTROL"
+      value-per-level: 1
+    requirements: []
+  
+  # Weather control upgrade
+  weather_control:
+    name: "Weather Control"
+    description: "Control weather in your chunks"
+    icon: "LIGHTNING_ROD"
+    category: "utility"
+    max-level: 2
+    base-cost:
+      chunk-points: 500
+      money: 5000
+      exp-levels: 50
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 250
+        money: 2500
+        exp-levels: 25
+    effect:
+      type: "WEATHER_CONTROL"
+      value-per-level: 1
+    requirements: []
+  
+  # Time control upgrade
+  time_control:
+    name: "Time Control"
+    description: "Control time in your chunks"
+    icon: "CLOCK"
+    category: "utility"
+    max-level: 2
+    base-cost:
+      chunk-points: 500
+      money: 5000
+      exp-levels: 50
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 250
+        money: 2500
+        exp-levels: 25
+    effect:
+      type: "TIME_CONTROL"
+      value-per-level: 1
+    requirements: []
+  
+  # Chunk points multiplier upgrade
+  points_multiplier:
+    name: "Points Multiplier"
+    description: "Increase chunk points gained from all sources"
+    icon: "EMERALD_BLOCK"
+    category: "economy"
+    max-level: 5
+    base-cost:
+      chunk-points: 1000
+      money: 10000
+      exp-levels: 100
+    cost-scaling:
+      type: "EXPONENTIAL"
+      multiplier: 2.0
+    effect:
+      type: "POINTS_MULTIPLIER"
+      value-per-level: 0.1 # 10% per level
+    requirements: []
+  
+  # Experience multiplier upgrade
+  exp_multiplier:
+    name: "Experience Multiplier"
+    description: "Increase experience gained in your chunks"
+    icon: "EXPERIENCE_BOTTLE"
+    category: "economy"
+    max-level: 5
+    base-cost:
+      chunk-points: 800
+      money: 8000
+      exp-levels: 80
+    cost-scaling:
+      type: "EXPONENTIAL"
+      multiplier: 2.0
+    effect:
+      type: "EXP_MULTIPLIER"
+      value-per-level: 0.1 # 10% per level
+    requirements: []
+  
+  # Auto-smelt upgrade
+  auto_smelt:
+    name: "Auto Smelt"
+    description: "Automatically smelt mined ores"
+    icon: "FURNACE"
+    category: "utility"
+    max-level: 1
+    base-cost:
+      chunk-points: 1000
+      money: 10000
+      exp-levels: 100
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 0
+        money: 0
+        exp-levels: 0
+    effect:
+      type: "AUTO_SMELT"
+      value-per-level: 1
+    requirements: []
+  
+  # Tree feller upgrade
+  tree_feller:
+    name: "Tree Feller"
+    description: "Cut down entire trees at once"
+    icon: "IRON_AXE"
+    category: "utility"
+    max-level: 1
+    base-cost:
+      chunk-points: 500
+      money: 5000
+      exp-levels: 50
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 0
+        money: 0
+        exp-levels: 0
+    effect:
+      type: "TREE_FELLER"
+      value-per-level: 1
+    requirements: []
+  
+  # Vein miner upgrade
+  vein_miner:
+    name: "Vein Miner"
+    description: "Mine entire ore veins at once"
+    icon: "DIAMOND_PICKAXE"
+    category: "utility"
+    max-level: 1
+    base-cost:
+      chunk-points: 1000
+      money: 10000
+      exp-levels: 100
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 0
+        money: 0
+        exp-levels: 0
+    effect:
+      type: "VEIN_MINER"
+      value-per-level: 1
+    requirements: []
+  
+  # Keep inventory upgrade
+  keep_inventory:
+    name: "Keep Inventory"
+    description: "Keep inventory on death in your chunks"
+    icon: "TOTEM_OF_UNDYING"
+    category: "protection"
+    max-level: 1
+    base-cost:
+      chunk-points: 2000
+      money: 20000
+      exp-levels: 200
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 0
+        money: 0
+        exp-levels: 0
+    effect:
+      type: "KEEP_INVENTORY"
+      value-per-level: 1
+    requirements: []
+  
+  # Fly upgrade
+  fly:
+    name: "Flight"
+    description: "Allow flight in your chunks"
+    icon: "ELYTRA"
+    category: "utility"
+    max-level: 1
+    base-cost:
+      chunk-points: 5000
+      money: 50000
+      exp-levels: 500
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 0
+        money: 0
+        exp-levels: 0
+    effect:
+      type: "FLY"
+      value-per-level: 1
+    requirements: []
+  
+  # Haste upgrade
+  haste:
+    name: "Haste"
+    description: "Grant Haste effect in your chunks"
+    icon: "BEACON"
+    category: "utility"
+    max-level: 3
+    base-cost:
+      chunk-points: 500
+      money: 5000
+      exp-levels: 50
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 250
+        money: 2500
+        exp-levels: 25
+    effect:
+      type: "HASTE"
+      value-per-level: 1 # amplifier
+    requirements: []
+  
+  # Regeneration upgrade
+  regeneration:
+    name: "Regeneration"
+    description: "Grant Regeneration effect in your chunks"
+    icon: "BEACON"
+    category: "utility"
+    max-level: 2
+    base-cost:
+      chunk-points: 1000
+      money: 10000
+      exp-levels: 100
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 500
+        money: 5000
+        exp-levels: 50
+    effect:
+      type: "REGENERATION"
+      value-per-level: 1 # amplifier
+    requirements: []
+  
+  # Resistance upgrade
+  resistance:
+    name: "Resistance"
+    description: "Grant Resistance effect in your chunks"
+    icon: "BEACON"
+    category: "protection"
+    max-level: 2
+    base-cost:
+      chunk-points: 1000
+      money: 10000
+      exp-levels: 100
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 500
+        money: 5000
+        exp-levels: 50
+    effect:
+      type: "RESISTANCE"
+      value-per-level: 1 # amplifier
+    requirements: []
+  
+  # Jump boost upgrade
+  jump_boost:
+    name: "Jump Boost"
+    description: "Grant Jump Boost effect in your chunks"
+    icon: "RABBIT_FOOT"
+    category: "utility"
+    max-level: 2
+    base-cost:
+      chunk-points: 500
+      money: 5000
+      exp-levels: 50
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 250
+        money: 2500
+        exp-levels: 25
+    effect:
+      type: "JUMP_BOOST"
+      value-per-level: 1 # amplifier
+    requirements: []
+  
+  # Speed upgrade
+  speed:
+    name: "Speed"
+    description: "Grant Speed effect in your chunks"
+    icon: "SUGAR"
+    category: "utility"
+    max-level: 2
+    base-cost:
+      chunk-points: 500
+      money: 5000
+      exp-levels: 50
+    cost-scaling:
+      type: "LINEAR"
+      step:
+        chunk-points: 250
+        money: 2500
+        exp-levels: 25
+    effect:
+      type: "SPEED"
+      value-per-level: 1 # amplifier
+    requirements: []

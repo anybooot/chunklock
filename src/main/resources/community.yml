@@ -1,0 +1,209 @@
+# ChunkLock Community Configuration
+# Settings for friends, teams, visitors, and permissions
+
+# Friend system settings
+friends:
+  # Maximum friends per home (can be increased with upgrades)
+  max-friends: 10
+  
+  # Maximum pending friend requests per player
+  max-pending-requests: 5
+  
+  # Friend request expiry (hours)
+  request-expiry: 24
+  
+  # Allow friend requests from anyone
+  allow-anyone: true
+  
+  # Require mutual acceptance
+  require-acceptance: true
+  
+  # Notify when friend comes online
+  notify-online: true
+  
+  # Notify when friend goes offline
+  notify-offline: false
+
+# Default permissions for team members (28 permissions)
+# These are the defaults for each role
+default-permissions:
+  owner:
+    - place_blocks
+    - break_blocks
+    - unlock_chunks
+    - set_spawn
+    - set_warps
+    - delete_warps
+    - edit_warps
+    - buy_upgrades
+    - manage_friends
+    - manage_friend_permissions
+    - manage_visitors
+    - manage_visitor_permissions
+    - manage_chunk_settings
+    - send_chunk_points
+    - interact
+    - containers
+    - doors
+    - redstone
+    - buckets
+    - pickup_items
+    - drop_items
+    - kill_mobs
+    - pvp
+    - teleport
+  
+  admin:
+    - place_blocks
+    - break_blocks
+    - unlock_chunks
+    - set_spawn
+    - set_warps
+    - delete_warps
+    - edit_warps
+    - buy_upgrades
+    - manage_friends
+    - manage_friend_permissions
+    - manage_visitors
+    - manage_visitor_permissions
+    - manage_chunk_settings
+    - send_chunk_points
+    - interact
+    - containers
+    - doors
+    - redstone
+    - buckets
+    - pickup_items
+    - drop_items
+    - kill_mobs
+    - pvp
+    - teleport
+  
+  moderator:
+    - place_blocks
+    - break_blocks
+    - unlock_chunks
+    - set_warps
+    - edit_warps
+    - manage_visitors
+    - manage_chunk_settings
+    - interact
+    - containers
+    - doors
+    - redstone
+    - buckets
+    - pickup_items
+    - drop_items
+    - kill_mobs
+    - pvp
+    - teleport
+  
+  member:
+    - place_blocks
+    - break_blocks
+    - interact
+    - containers
+    - doors
+    - redstone
+    - buckets
+    - pickup_items
+    - drop_items
+    - kill_mobs
+    - pvp
+    - teleport
+  
+  visitor:
+    - interact
+    - containers
+    - doors
+    - teleport
+
+# Visitor settings
+visitors:
+  # Enable visitor system
+  enabled: true
+  
+  # Default visitor permissions (when not banned/kicked)
+  default-permissions:
+    interact: true
+    containers: true
+    doors: true
+    redstone: true
+    buckets: false
+    pickup_items: true
+    drop_items: true
+    kill_mobs: true
+    pvp: false
+    teleport: true
+  
+  # Track visitor statistics
+  track-stats: true
+  
+  # Maximum visitors tracked per home (0 = unlimited)
+  max-tracked: 1000
+  
+  # Auto-kick AFK visitors (minutes, 0 = disabled)
+  afk-kick: 30
+  
+  # Welcome message for visitors
+  welcome-message: "<green>Welcome to <yellow>%home_owner%'s</yellow> home! Type <yellow>/chunk visit</yellow> for info.</green>"
+  
+  # Goodbye message
+  goodbye-message: "<gray>Thanks for visiting <yellow>%home_owner%'s</yellow> home!</gray>"
+
+# Ban settings
+bans:
+  # Enable ban system
+  enabled: true
+  
+  # Ban message shown to banned player
+  ban-message: "<red>You are banned from this home! Reason: %reason%</red>"
+  
+  # Kick message
+  kick-message: "<red>You have been kicked from this home! Reason: %reason%</red>"
+  
+  # Teleport banned/kicked players to spawn
+  teleport-to-spawn: true
+  
+  # Spawn world for teleportation
+  spawn-world: "world"
+  
+  # Log bans/kicks
+  log-actions: true
+
+# Review settings
+reviews:
+  # Enable review system
+  enabled: true
+  
+  # Allow anonymous reviews
+  allow-anonymous: false
+  
+  # Require visit before review
+  require-visit: true
+  
+  # Cooldown between reviews (hours)
+  cooldown: 24
+  
+  # Maximum reviews per home (0 = unlimited)
+  max-reviews: 0
+
+# Team settings
+team:
+  # Maximum team size (including owner, can be increased with upgrades)
+  max-size: 10
+  
+  # Shared chunk points pool
+  shared-points: true
+  
+  # Shared quest progress
+  shared-quest-progress: true
+  
+  # Shared quest claiming
+  shared-quest-claim: true
+  
+  # Allow team members to teleport to each other
+  allow-team-tp: true
+  
+  # Team chat prefix
+  chat-prefix: "<gradient:#00ff88:#00ccff>[Team]</gradient> "

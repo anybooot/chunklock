@@ -1,0 +1,232 @@
+# ChunkLock Chunks Configuration
+# Settings for chunk unlocking, costs, borders, and holograms
+
+# Chunk unlocking settings
+unlock:
+  # Default points type for new homes: PERSONAL or TEAM
+  default-points-type: "TEAM"
+  
+  # Maximum chunks per home (0 = unlimited, can be overridden by permissions)
+  max-chunks: 0
+
+  # Default maximum chunks you can unlock in each direction (N/S/E/W) from home (0 = unlimited)
+  max-chunks-per-side: 25
+  
+  # Require specific permission to unlock chunks
+  require-permission: false
+  
+  # Allow unlocking in any direction
+  allow-diagonal: true
+  
+  # Minimum chunks that must be unlocked before allowing diagonal
+  min-for-diagonal: 4
+
+# Cost configuration
+costs:
+  # Scaling type: LINEAR or EXPONENTIAL
+  scaling-type: "LINEAR"
+  
+  # Base costs for first chunk
+  base:
+    chunk-points: 1
+    money: 100
+    exp-levels: 5
+  
+  # Step costs for linear scaling (added per unlocked chunk)
+  step:
+    chunk-points: 1
+    money: 50
+    exp-levels: 2
+  
+  # Multiplier for exponential scaling
+  multiplier:
+    chunk-points: 1.2
+    money: 1.3
+    exp-levels: 1.15
+  
+  # Maximum cost caps (0 = no cap)
+  max-cost:
+    chunk-points: 0
+    money: 0
+    exp-levels: 0
+  
+  # Cost reduction permissions
+  # Format: "permission_suffix": percentage_reduction
+  # Permission: chunklock.costchunk.reduction.<suffix>
+  reductions:
+    vip: 10
+    mvp: 20
+    elite: 30
+    premium: 15
+
+# Chunk limits by permission
+# Permission: chunklock.limit.<value> or chunklock.limit.unlimited
+# 0 = unlimited total (bounded by max-chunks-per-side)
+limits:
+  default: 0
+  vip: 0
+  mvp: 0
+  elite: 0
+  premium: 0
+
+# Border settings for locked chunks
+borders:
+  # Enable visual borders
+  enabled: true
+  
+  # Border block material
+  material: "GRAY_STAINED_GLASS"
+  
+  # Border block data (for colored glass panes: 0-15)
+  # 0=white, 1=orange, 2=magenta, 3=light_blue, 4=yellow, 5=lime, 6=pink, 7=gray
+  # 8=light_gray, 9=cyan, 10=purple, 11=blue, 12=brown, 13=green, 14=red, 15=black
+  data: 0
+  
+  # Use different colors for different sides
+  # N=North, S=South, E=East, W=West
+  colored-sides:
+    enabled: false
+    north: 11  # blue
+    south: 14  # red
+    east: 10   # purple
+    west: 5    # lime
+  
+  # Border height (blocks above ground)
+  height: 4
+  
+  # Border thickness
+  thickness: 1
+  
+  # Show particles on borders
+  particles:
+    enabled: true
+    type: "END_ROD"
+    count: 2
+    interval: 20 # ticks
+    offset: 0.5
+
+# Hologram settings for locked chunks
+holograms:
+  # Enable holograms
+  enabled: true
+  
+  # View range (blocks)
+  view-range: 32
+  
+  # Update interval (ticks)
+  update-interval: 20
+  
+  # Use TextDisplay entities (1.19.4+)
+  use-text-display: true
+  
+  # Use ItemDisplay entities for cost items
+  use-item-display: true
+  
+  # Billboard mode: CENTER, FIXED, VERTICAL, HORIZONTAL
+  billboard: "CENTER"
+  
+  # Background color (ARGB hex, 00RRGGBB for transparent)
+  background-color: "80000000"
+  
+  # Text lines (supports placeholders: %cost%, %progress%, %percent%, %remaining%, %items%)
+  lines:
+    - "<gradient:#ff6600:#ffaa00>LOCKED CHUNK</gradient>"
+    - "<gray>Cost: <yellow>%cost%</yellow></gray>"
+    - "<gray>Progress: <green>%progress%</green></gray>"
+    - "<gray><green>%percent%%</green> complete</gray>"
+    - "<yellow>Click to unlock!</yellow>"
+  
+  # Item display settings
+  item-display:
+    # Show the required items
+    show-items: true
+    # Rotation speed (degrees per tick)
+    rotation: 0.5
+    # Scale
+    scale: 0.5
+    # Offset from chunk border
+    offset: 1.5
+
+# Chunk claim settings
+claiming:
+  # Allow partial progress payments
+  allow-partial: true
+  
+  # Save progress when player deposits items
+  save-progress: true
+  
+  # Allow multiple players to contribute to same chunk
+  allow-team-contribution: true
+  
+  # Show progress in action bar when looking at border
+  action-bar:
+    enabled: true
+    format: "<gradient:#00ff88:#00ccff>Chunk Progress: </gradient><yellow>%progress_bar%</yellow> <gray>(%percent%%%)</gray>"
+    update-interval: 5 # ticks
+
+# Chunk protection settings
+protection:
+  # Prevent block breaking in locked chunks
+  prevent-break: true
+  
+  # Prevent block placing in locked chunks
+  prevent-place: true
+  
+  # Prevent entity interaction in locked chunks
+  prevent-interact: true
+  
+  # Prevent container access in locked chunks
+  prevent-containers: true
+  
+  # Prevent PvP in locked chunks
+  prevent-pvp: true
+  
+  # Prevent explosions in locked chunks
+  prevent-explosions: true
+  
+  # Prevent fire spread in locked chunks
+  prevent-fire-spread: true
+  
+  # Prevent liquid flow into locked chunks
+  prevent-liquid-flow: true
+  
+  # Allow owners/team members to bypass
+  allow-team-bypass: true
+  
+  # Allow players with chunklock.bypass to bypass
+  allow-admin-bypass: true
+
+# Inactivity removal
+inactivity:
+  enabled: true
+  days: 30
+  check-interval-hours: 24
+  warn-days: 7
+  # Permission to override inactivity: chunklock.inactivity.immune
+  immune-permission: "chunklock.inactivity.immune"
+  # Admin command to set custom inactivity: /chunk admin timeabsence <player> <days>
+  admin-override: true
+
+# Chunk settings per chunk (managed via /chunk settings)
+chunk-settings:
+  # Default settings for new chunks
+  defaults:
+    pvp: true
+    mob-spawning: true
+    fire-spread: true
+    explosions: true
+    leaf-decay: true
+    time-locked: false
+    locked-time: 6000
+    weather-locked: false
+    locked-weather: "CLEAR"
+    visitor-interact: true
+    visitor-containers: true
+    visitor-doors: true
+    visitor-redstone: true
+    visitor-buckets: false
+    visitor-pickup-items: true
+    visitor-drop-items: true
+    visitor-kill-mobs: true
+    visitor-pvp: false
+    visitor-teleport: true
